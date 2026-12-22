@@ -19,7 +19,7 @@
 
 Пример:
 
-> Zman HaShem — Calendar of Mercy, © 2026 Zman HaShem contributors, https://github.com/torah-sight/zman-hashem, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Изменения: [перечислить].
+> Zman HaShem — Calendar of the Merciful One, © 2026 Zman HaShem contributors, https://github.com/torah-sight/zman-hashem, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Изменения: [перечислить].
 
 ## Методы и факты
 

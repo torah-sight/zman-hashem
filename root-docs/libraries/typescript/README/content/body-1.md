@@ -4,12 +4,17 @@
 Standalone TypeScript package. No React, DOM, network or ephemeris dependency. Use `workspace:*` in the monorepo. Node.js 24 runs the sources directly.
 
 ```ts
-import {calendar, currentYear, RULE} from '@torah-sight/zman-hashem';
+import {calendar, currentYear, fromGregorian, toGregorian, RULE} from '@torah-sight/zman-hashem';
 
 const year = calendar(2026);
 const active = calendar(currentYear(new Date()));
 const firstDay = new Date(year.start * RULE.dayMs);
+const converted = fromGregorian(2026, 12, 6);
+const civil = toGregorian(2026, 13, 23);
+const lastSefirah = toGregorian(2026, null, 10);
 ```
+
+`fromGregorian(year, month, day)` and `toGregorian(endYear, month, day)` use one-based numbers. A null calendar month denotes the ten closing days. Invalid dates throw `RangeError`.
 
 `calendar(endYear)` takes the **ending year**, −3759…6240. Unlike the old AstroPort API it does not take the starting year. Fractions and out-of-range values throw `RangeError`. Year zero exists.
 
@@ -34,12 +39,17 @@ Check all 10,000 signs exactly, 130,000 boundaries within one day, lengths, cont
 Самостоятельный пакет TypeScript без зависимостей от React, DOM, эфемерид и сети. В монорепозитории подключается как `workspace:*`. Исходники исполняются Node.js 24 без предварительной компиляции.
 
 ```ts
-import {calendar, currentYear, RULE} from '@torah-sight/zman-hashem';
+import {calendar, currentYear, fromGregorian, toGregorian, RULE} from '@torah-sight/zman-hashem';
 
 const year = calendar(2026);
 const active = calendar(currentYear(new Date()));
 const firstDay = new Date(year.start * RULE.dayMs);
+const converted = fromGregorian(2026, 12, 6);
+const civil = toGregorian(2026, 13, 23);
+const lastSefirah = toGregorian(2026, null, 10);
 ```
+
+`fromGregorian(year, month, day)` и `toGregorian(endYear, month, day)` нумеруют месяцы и дни с единицы. Для дней сфирот месяц равен `null`. Несуществующая дата вызывает `RangeError`.
 
 `calendar(endYear)` принимает **год окончания**, от −3759 до 6240 включительно. Это отличается от старого API AstroPort, где аргументом служил год начала. Передача дроби или значения за границей диапазона вызывает `RangeError`. Используется астрономическая нумерация с годом 0.
 
@@ -64,12 +74,17 @@ const firstDay = new Date(year.start * RULE.dayMs);
 חבילת TypeScript עצמאית ללא React, DOM, רשת או אפמריס. במאגר משתמשים ב־`workspace:*`. ‏Node.js 24 מריץ את הקוד ישירות.
 
 ```ts
-import {calendar, currentYear, RULE} from '@torah-sight/zman-hashem';
+import {calendar, currentYear, fromGregorian, toGregorian, RULE} from '@torah-sight/zman-hashem';
 
 const year = calendar(2026);
 const active = calendar(currentYear(new Date()));
 const firstDay = new Date(year.start * RULE.dayMs);
+const converted = fromGregorian(2026, 12, 6);
+const civil = toGregorian(2026, 13, 23);
+const lastSefirah = toGregorian(2026, null, 10);
 ```
+
+הפונקציות `fromGregorian(year, month, day)` ו־`toGregorian(endYear, month, day)` מונות ימים וחודשים החל מ־1. בימי הספירות החודש הוא `null`. תאריך לא תקין גורם ל־`RangeError`.
 
 `calendar(endYear)` מקבל את **שנת הסיום** בטווח ‎−3759…6240 ולא את שנת ההתחלה כמו בממשק הישן של AstroPort. שבר או שנה מחוץ לטווח גורמים ל־`RangeError`. קיימת שנת אפס.
 

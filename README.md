@@ -1,8 +1,10 @@
-# Zman HaShem
+# Calendar of the Merciful One · Zman HaShem
+
+[Open the calendar](https://torah-sight.github.io/zman-hashem/en/)
 
 **Languages:** English · [Русский](README.ru.md) · [עברית](README.he.md)
 
-Calendar of Mercy: 13 months and 10 days of the Sefirot. English, Russian and Hebrew (right-to-left),
+Calendar of the Merciful One: 13 months and 10 days of the Sefirot. English, Russian and Hebrew (right-to-left),
 light and dark themes. Every language is prerendered to its own HTML file:
 `/en/`, `/ru/`, `/he/`. The root `/` sends visitors to the language of their browser.
 

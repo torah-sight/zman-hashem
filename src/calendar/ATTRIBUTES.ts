@@ -1,4 +1,6 @@
 /** Attributes of Mercy in AstroPort month order. */
+// Exodus 34:6 repeats the Name. Rosh Hashanah 17b explains why;
+// the explanation is not a translation of either occurrence.
 export const ATTRIBUTES = [
     ['יְהוָה', 'ADONAI'],
     ['יְהוָה', 'ADONAI'],

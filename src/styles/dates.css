@@ -1,0 +1,51 @@
+@utility layout-date-tools {
+  @apply flex flex-col items-center gap-3;
+}
+@utility shape-today {
+  @apply w-full max-w-2xl rounded-2xl border p-4;
+}
+@utility type-today {
+  @apply text-sm sm:text-base text-center tabular-nums;
+}
+@utility shape-progress {
+  @apply h-1 w-48 mx-auto;
+}
+@utility shape-dialog {
+  @apply m-auto w-[94vw] max-w-xl max-h-[90dvh] rounded-3xl border p-4 sm:p-6;
+}
+@utility layout-dialog-title {
+  @apply flex items-center justify-between gap-2;
+}
+@utility layout-date-form {
+  @apply grid grid-cols-[1fr_1.6fr_1.3fr] gap-2 items-end;
+}
+@utility shape-date-form {
+  @apply my-4;
+}
+@utility shape-field {
+  @apply min-w-0 w-full h-10 rounded-lg border px-1 mt-1;
+}
+@utility layout-date-label {
+  @apply col-span-full;
+}
+@utility type-date-field {
+  @apply text-sm tabular-nums;
+}
+@utility shape-directions {
+  @apply w-full;
+}
+@layer components {
+  .date-tools { @apply layout-date-tools layout-screen-only tone-neutral-plain; }
+  .today-card { @apply shape-today layout-stack-tight type-today behavior-clickable focus-ring tone-accent-outline; }
+  .today-name { @apply type-guide-heading tone-neutral-plain; }
+  .day-progress { @apply shape-progress tone-neutral-plain; }
+  .date-action { @apply pattern-toggle layout-date-label tone-accent-soft; }
+  .date-directions { @apply layout-center shape-directions tone-neutral-plain; }
+  .date-arrow { @apply shape-icon type-arrow layout-center focus-ring behavior-clickable tone-accent-solid; }
+  .date-dialog { @apply shape-dialog effect-raised layout-screen-only tone-surface-raised; }
+  .dialog-heading { @apply layout-dialog-title tone-neutral-plain; }
+  .date-form { @apply layout-date-form shape-date-form type-date-field tone-neutral-plain; }
+  .date-caption { @apply layout-date-label type-chip tone-neutral-subtle; }
+  .date-field { @apply shape-field type-date-field focus-ring tone-surface-page; }
+  .date-output { @apply layout-stack shape-date-form type-date tone-neutral-plain; }
+}

@@ -1,4 +1,4 @@
-import {RULE} from '@torah-sight/zman-hashem';
+import {RULE, currentYear} from '@torah-sight/zman-hashem';
 import {Carburetor, carburetorToken} from '@react-carburetor/core';
 
 /** Selected calendar cycle for the page. */
@@ -21,8 +21,26 @@ function assignCycle(draft: IYearState, selection: IYearState): void {
     draft.today = selection.today;
 }
 
+/**
+ * Follow the rollover only when looking at the active cycle.
+ *
+ * @param draft - current selection
+ * @param today - new UTC day
+ */
+function changeDay(draft: IYearState, today: number): void {
+    if (draft.today !== null && draft.endYear === currentYear(new Date(draft.today * RULE.dayMs))) {
+        draft.endYear = currentYear(new Date(today * RULE.dayMs));
+    }
+    draft.today = today;
+}
+
 /** Isolated store for one page instance. */
 class YearCarburetor extends Carburetor<IYearState> {
+    /** Refresh the marker after midnight. */
+    public refresh(): void {
+        this.update(changeDay, Math.floor(Date.now() / RULE.dayMs));
+    }
+
     /**
      * Updates the selected year and today's marker together.
      *

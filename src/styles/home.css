@@ -1,14 +1,47 @@
 @utility type-display {
   @apply text-3xl font-bold tracking-tight sm:text-5xl text-center;
 }
+@utility layout-year-dock {
+  @apply sticky top-[var(--header-height,0px)] z-20 print:static;
+}
+@utility shape-year-dock {
+  @apply py-2 border-b print:border-0;
+}
+@utility layout-navigation {
+  @apply grid items-center justify-center grid-cols-[2.25rem_minmax(0,22rem)_2.25rem] gap-1 sm:gap-4;
+}
+@utility layout-cycle-title {
+  @apply col-start-2;
+}
+@utility type-arrow {
+  @apply text-2xl leading-none;
+}
+@utility shape-zodiac {
+  @apply size-[1.2em];
+}
+@utility layout-zodiac {
+  @apply inline-block;
+}
+@utility type-zodiac {
+  @apply align-[-0.22em];
+}
+@utility type-cycle {
+  @apply text-[clamp(0.95rem,4.9vw,1.875rem)] font-semibold tracking-tight text-center;
+}
 @utility layout-calendar {
   @apply grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 print:grid-cols-2;
+}
+@utility layout-final {
+  @apply col-span-full justify-self-center;
+}
+@utility shape-final {
+  @apply w-full max-w-96;
 }
 @utility layout-week {
   @apply grid grid-cols-7 gap-y-1;
 }
 @utility layout-actions {
-  @apply flex items-center justify-center gap-2 flex-wrap print:hidden;
+  @apply flex items-center justify-center gap-2 flex-wrap print:hidden!;
 }
 @utility shape-month {
   @apply border rounded-3xl px-2 sm:px-4 py-5 print:p-2;
@@ -25,6 +58,9 @@
 @utility type-day {
   @apply tabular-nums;
 }
+@utility focus-calendar-day {
+  @apply focus:outline-2 focus:outline-offset-1;
+}
 @utility shape-day {
   @apply rounded-lg py-1;
 }
@@ -40,8 +76,9 @@
 @utility type-small-date {
   @apply text-[0.6rem] sm:text-[0.65rem] tabular-nums;
 }
-@utility shape-range {
-  @apply my-3;
+/* Every calendar card has one header and one body, separated by the shared stack gap. */
+@utility pattern-calendar-card {
+  @apply shape-month layout-stack layout-unbroken type-centered;
 }
 @utility type-range {
   @apply text-xs tabular-nums;
@@ -55,11 +92,53 @@
 @utility shape-year {
   @apply rounded-full border px-3 h-9 w-28;
 }
+@utility shape-guide-toggle {
+  @apply rounded-2xl border px-5 py-4 my-2 bg-linear-to-r;
+}
+@utility effect-guide-glow {
+  @apply shadow-lg hover:shadow-xl;
+}
+@utility motion-guide {
+  @apply transition-shadow duration-300 motion-reduce:transition-none;
+}
+@utility tone-accent-outline {
+  @apply text-accent-ink border-accent-edge/60 shadow-accent-edge/25 hover:shadow-accent-edge/50;
+  @apply from-accent-edge/20 via-accent-edge/5 to-accent-edge/15;
+}
+@utility shape-guide {
+  @apply mx-auto max-w-3xl w-full;
+}
+@utility shape-chapter {
+  @apply my-6 ps-5 border-s-2;
+}
+@utility type-guide {
+  @apply leading-relaxed;
+}
+@utility type-guide-heading {
+  @apply text-lg font-semibold;
+}
+@utility type-formula {
+  @apply font-mono text-xs sm:text-sm whitespace-pre-wrap break-words text-left;
+}
+@utility shape-formula {
+  @apply p-3 my-4 rounded-xl;
+}
 @layer components {
+  .calendar-guide { @apply shape-guide layout-screen-only type-guide tone-neutral-plain; }
+  .guide-summary {
+    @apply shape-guide-toggle type-guide-heading behavior-clickable focus-ring motion-guide effect-guide-glow tone-accent-outline;
+  }
+  .guide-chapter { @apply shape-chapter layout-stack-tight tone-neutral-outline; }
+  .guide-heading { @apply type-guide-heading tone-neutral-plain; }
+  .guide-example { @apply pattern-card tone-surface-raised; }
+  .guide-formulas { @apply shape-chapter tone-neutral-plain; }
+  .guide-code { @apply shape-formula type-formula tone-surface-raised; }
+  .repository-link { @apply pattern-chip tone-accent-soft; }
   .hero-section { @apply pattern-card type-centered tone-surface-raised; }
   .hero-title { @apply type-display tone-neutral-plain; }
   .hero-lead { @apply type-lead tone-neutral-subtle; }
   .calendar-year { @apply layout-stack tone-neutral-plain; }
+  .year-dock { @apply layout-year-dock layout-stack-tight shape-year-dock tone-surface-page; }
   .year-controls {
     @apply layout-actions type-date tone-neutral-plain;
   }
@@ -68,32 +147,43 @@
     @apply pattern-toggle tone-neutral-outline;
     &[disabled] { @apply tone-neutral-subtle; }
   }
-  .cycle-title { @apply type-section-title type-centered tone-neutral-plain; }
+  .cycle-navigation { @apply layout-navigation tone-neutral-plain; }
+  .cycle-arrow {
+    @apply shape-icon type-arrow layout-center layout-screen-only focus-ring behavior-clickable tone-neutral-soft;
+    &[disabled] { @apply tone-neutral-subtle; }
+  }
+  .zodiac-icon { @apply shape-zodiac layout-zodiac type-zodiac tone-accent-plain; }
+  .cycle-title { @apply layout-cycle-title type-cycle tone-neutral-plain; }
   .cycle-period { @apply type-date tone-neutral-subtle; }
   .calendar-cards { @apply layout-calendar tone-neutral-plain; }
-  .month-card { @apply shape-month layout-unbroken type-centered tone-surface-raised; }
+  .final-month { @apply layout-final shape-final tone-neutral-plain; }
+  .month-card { @apply pattern-calendar-card tone-surface-raised; }
+  .month-heading { @apply layout-stack-tight tone-neutral-plain; }
   .month-index { @apply type-date tone-neutral-subtle; }
   .mercy-name { @apply type-attribute tone-neutral-plain; }
   .mercy-reading { @apply type-reading tone-neutral-subtle; }
   .mercy-meaning { @apply type-date tone-neutral-plain; }
-  .month-period { @apply shape-range type-range tone-neutral-subtle; }
+  .month-period { @apply type-range tone-neutral-subtle; }
   .month-week { @apply layout-week tone-neutral-plain; }
   .week-label {
     @apply type-reading tone-neutral-subtle;
     &[data-shabbat] { @apply tone-accent-soft; }
   }
   .month-day {
-    @apply shape-day type-day layout-day tone-neutral-plain;
+    @apply shape-day type-day layout-day focus-calendar-day tone-neutral-plain;
     &[data-shabbat] { @apply tone-accent-soft; }
-    &[aria-current="date"] { @apply tone-neutral-soft; }
+    &[aria-current="date"] { @apply tone-accent-solid; }
   }
-  .civil-label { @apply type-small-date tone-neutral-subtle; }
-  .closing-card { @apply shape-month layout-unbroken type-centered tone-accent-soft; }
+  .civil-label {
+    @apply type-small-date tone-neutral-subtle;
+    &[data-today] { @apply tone-accent-solid; }
+  }
+  .closing-card { @apply layout-final shape-final pattern-calendar-card tone-accent-soft; }
   .closing-title { @apply type-section-title tone-neutral-plain; }
   .closing-list { @apply layout-stack-tight tone-neutral-plain; }
   .closing-day {
-    @apply shape-list-row layout-list-row type-date tone-surface-raised;
-    &[aria-current="date"] { @apply tone-neutral-soft; }
+    @apply shape-list-row layout-list-row type-date focus-calendar-day tone-surface-raised;
+    &[aria-current="date"] { @apply tone-accent-solid; }
   }
 
 }

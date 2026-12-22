@@ -3,12 +3,17 @@
 Standalone TypeScript package. No React, DOM, network or ephemeris dependency. Use `workspace:*` in the monorepo. Node.js 24 runs the sources directly.
 
 ```ts
-import {calendar, currentYear, RULE} from '@torah-sight/zman-hashem';
+import {calendar, currentYear, fromGregorian, toGregorian, RULE} from '@torah-sight/zman-hashem';
 
 const year = calendar(2026);
 const active = calendar(currentYear(new Date()));
 const firstDay = new Date(year.start * RULE.dayMs);
+const converted = fromGregorian(2026, 12, 6);
+const civil = toGregorian(2026, 13, 23);
+const lastSefirah = toGregorian(2026, null, 10);
 ```
+
+`fromGregorian(year, month, day)` and `toGregorian(endYear, month, day)` use one-based numbers. A null calendar month denotes the ten closing days. Invalid dates throw `RangeError`.
 
 `calendar(endYear)` takes the **ending year**, −3759…6240. Unlike the old AstroPort API it does not take the starting year. Fractions and out-of-range values throw `RangeError`. Year zero exists.
 

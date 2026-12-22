@@ -1,9 +1,11 @@
 >>>>> lang=en
-# Zman HaShem
+# Calendar of the Merciful One · Zman HaShem
+
+[Open the calendar](https://torah-sight.github.io/zman-hashem/en/)
 
 **Languages:** English · [Русский](README.ru.md) · [עברית](README.he.md)
 
-Calendar of Mercy: 13 months and 10 days of the Sefirot. English, Russian and Hebrew (right-to-left),
+Calendar of the Merciful One: 13 months and 10 days of the Sefirot. English, Russian and Hebrew (right-to-left),
 light and dark themes. Every language is prerendered to its own HTML file:
 `/en/`, `/ru/`, `/he/`. The root `/` sends visitors to the language of their browser.
 
@@ -24,11 +26,13 @@ pnpm verify
 Code: MIT or Apache-2.0, at your option. Calendar materials: CC BY 4.0. [Licensing](LICENSE.md)
 
 >>>>> lang=ru
-# Zman HaShem
+# Календарь Милосердного · Zman HaShem
+
+[Открыть календарь](https://torah-sight.github.io/zman-hashem/ru/)
 
 **Языки:** [English](README.md) · Русский · [עברית](README.he.md)
 
-Календарь Милосердия: 13 месяцев и 10 дней сфирот. Английский, русский и иврит (справа налево),
+Календарь Милосердного: 13 месяцев и 10 дней сфирот. Английский, русский и иврит (справа налево),
 светлая и тёмная тема. Каждый язык заранее отрисован в отдельный HTML-файл:
 `/en/`, `/ru/`, `/he/`. Корень `/` отправляет посетителя на язык его браузера.
 
@@ -49,11 +53,13 @@ pnpm verify
 Код: MIT или Apache-2.0 на выбор. Материалы календаря: CC BY 4.0. [Условия](LICENSE.ru.md)
 
 >>>>> lang=he
-# Zman HaShem
+# לוח הרחמן · Zman HaShem
+
+[פתיחת הלוח](https://torah-sight.github.io/zman-hashem/he/)
 
 **שפות:** [English](README.md) · [Русский](README.ru.md) · עברית
 
-לוח הרחמים: 13 חודשים ועשרה ימים של הספירות. אנגלית, רוסית ועברית (מימין לשמאל),
+לוח הרחמן: 13 חודשים ועשרה ימים של הספירות. אנגלית, רוסית ועברית (מימין לשמאל),
 ערכת נושא בהירה וכהה. כל שפה מרונדרת מראש לקובץ HTML נפרד:
 `/en/`, `/ru/`, `/he/`. השורש `/` מפנה את המבקר לשפת הדפדפן שלו.
 

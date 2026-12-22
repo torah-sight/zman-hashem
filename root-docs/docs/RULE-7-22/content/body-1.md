@@ -1,5 +1,5 @@
 >>>>> lang=en
-# Calendar of Mercy: the 7/22 rule
+# Calendar of the Merciful One: the 7/22 rule
 
 One solar counter sets the start of the year and the pattern of long months. Whole days set the leap count. The remainder starts the lunar counter. No year table is needed.
 
@@ -29,7 +29,7 @@ The first and last boundaries override the ordinary carry rule.
 | `tailDays` | 10 | Closing days |
 
 >>>>> lang=ru
-# Календарь Милосердия: правило 7/22
+# Календарь Милосердного: правило 7/22
 
 Один солнечный счётчик определяет и начало года, и расположение длинных месяцев. Его целая часть задаёт накопленные дополнительные сутки, а дробная — начальное положение лунного счётчика. Таблица конструкций не нужна.
 
@@ -59,7 +59,7 @@ The first and last boundaries override the ordinary carry rule.
 | `tailDays` | 10 | Постоянная длина хвоста в сутках. |
 
 >>>>> lang=he
-# לוח הרחמים: כלל 7/22
+# לוח הרחמן: כלל 7/22
 
 מונה שמש אחד קובע את תחילת השנה ואת סדר החודשים הארוכים. הימים השלמים קובעים את מניין ימי העיבור והשארית מאתחלת את מונה הירח. אין צורך בטבלת שנים.
 

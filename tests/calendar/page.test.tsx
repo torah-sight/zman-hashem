@@ -8,9 +8,23 @@ it('все языки содержат полный статический сн�
         const root = document.createElement('div');
         root.innerHTML = page.html;
         expect(root.querySelectorAll('[data-month]')).toHaveLength(13);
+        expect(root.querySelectorAll('.guide-chapter')).toHaveLength(6);
+        expect(root.querySelectorAll('.year-dock .cycle-arrow')).toHaveLength(2);
+        expect(root.querySelector('.year-dock .year-controls')).not.toBeNull();
+        expect(root.querySelector('.site-footer .repository-link')?.getAttribute('href'))
+            .toBe('https://github.com/torah-sight/zman-hashem');
+        expect(root.querySelectorAll('.guide-code[dir="ltr"]')).toHaveLength(2);
+        expect(root.querySelector('.guide-example')?.textContent).toContain('2, 4, 8, 11');
+        const names = {ru: 'Господь', en: 'Lord', he: 'אֲדֹנָי'};
+        const firstTwo = Array.from(root.querySelectorAll('.mercy-meaning')).slice(0, 2);
+        expect(firstTwo.map(label => label.textContent)).toEqual([names[page.locale], names[page.locale]]);
+        expect(root.querySelector('.final-month [data-month="13"]')).not.toBeNull();
+        expect(root.querySelector('.final-month + .closing-card')).not.toBeNull();
         expect(root.querySelectorAll('.month-day')).toHaveLength(355);
         expect(root.querySelectorAll('.closing-day')).toHaveLength(10);
-        expect(root.querySelector('.cycle-title')?.textContent).toContain('♑');
+        expect(root.querySelectorAll('.month-heading + .month-week')).toHaveLength(13);
+        expect(root.querySelectorAll('.closing-title + .closing-list')).toHaveLength(1);
+        expect(root.querySelector('.cycle-title svg[data-sign="9"] path')?.getAttribute('d')).toBeTruthy();
         expect(root.querySelector('.cycle-period')?.textContent).toContain('21.12.2025 – 20.12.2026');
         expect(root.querySelector<HTMLElement>('.month-week')?.dir).toBe('rtl');
     }
@@ -22,23 +36,32 @@ it('переключает годы и язык без потери выбора
     const root = page.container;
     const input = () => root.querySelector<HTMLInputElement>('#cycle-year')!;
     const buttons = () => root.querySelectorAll<HTMLButtonElement>('.year-action');
+    const arrows = () => root.querySelectorAll<HTMLButtonElement>('.cycle-arrow');
     const print = rs.spyOn(window, 'print').mockImplementation(() => {});
 
     try {
+        const guide = root.querySelector<HTMLDetailsElement>('.calendar-guide')!;
+        guide.open = true;
         const active = input().valueAsNumber;
         expect(root.querySelectorAll('[aria-current="date"]')).toHaveLength(1);
         input().value = '2026';
         await page.act(() => buttons()[0]!.click());
         expect(root.querySelector('.cycle-title')?.textContent).toContain('Козерог');
-        await page.act(() => buttons()[2]!.click());
+        await page.act(() => arrows()[0]!.click());
         expect(input().valueAsNumber).toBe(2027);
-        await page.act(() => buttons()[1]!.click());
+        expect(guide.querySelector('.guide-example')?.textContent).toContain('Телец · 2027');
+        expect(buttons()[1]!.textContent).toBe(`Текущий год – ${active}`);
+        expect(arrows()[0]!.textContent).toBe('←');
+        expect(arrows()[1]!.textContent).toBe('→');
+        await page.act(() => arrows()[1]!.click());
         await page.act(() => root.querySelector<HTMLAnchorElement>('a[hreflang="he"]')!.click());
         expect(input().valueAsNumber).toBe(2026);
         expect(root.querySelector('.cycle-title')?.textContent).toContain('גדי');
-        await page.act(() => buttons()[3]!.click());
+        expect(guide.open).toBe(true);
+        expect(guide.querySelector('.guide-example')?.textContent).toContain('גדי · 2026');
+        await page.act(() => buttons()[1]!.click());
         expect(input().valueAsNumber).toBe(active);
-        await page.act(() => buttons()[4]!.click());
+        await page.act(() => buttons()[2]!.click());
         expect(print).toHaveBeenCalledTimes(1);
     } finally {
         print.mockRestore();

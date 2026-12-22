@@ -1,6 +1,7 @@
 import {RULE, currentYear} from '@torah-sight/zman-hashem';
 import {ScopedAntiHookComponent, bind} from '@react-carburetor/core';
 import type {SyntheticEvent} from 'react';
+import {downloadYear} from '@/calendar/downloadYear';
 import {DICTIONARIES} from '@/i18n/dictionary/DICTIONARIES';
 import {yearToken} from '@/stores/calendar/yearToken';
 import {localeToken} from '@/stores/locale/localeToken';
@@ -54,21 +55,19 @@ export class YearControls extends ScopedAntiHookComponent {
         const {endYear, today} = this.useCarburetor(this.scoped(yearToken));
         const {locale} = this.useCarburetor(this.scoped(localeToken));
         const labels = DICTIONARIES[locale].calendar;
+        const activeYear = today === null ? endYear : currentYear(new Date(today * RULE.dayMs));
 
         return (
-            <form className="year-controls" onSubmit={this.choose} hidden={today === null}>
+            <form id="choose-cycle" className="year-controls" onSubmit={this.choose} hidden={today === null}>
                 <label htmlFor="cycle-year">{labels.year}</label>
                 <input key={endYear} id="cycle-year" className="year-field" name="year" type="number"
                     min={firstYear} max={lastYear} required defaultValue={endYear} dir="ltr" />
                 <button className="year-action" type="submit">{labels.open}</button>
-                <button className="year-action" value={endYear - 1} disabled={endYear === firstYear} formNoValidate>
-                    {labels.previous}
+                <button className="year-action" type="button" onClick={this.showToday}>
+                    {labels.today} – {activeYear}
                 </button>
-                <button className="year-action" value={endYear + 1} disabled={endYear === lastYear} formNoValidate>
-                    {labels.next}
-                </button>
-                <button className="year-action" type="button" onClick={this.showToday}>{labels.today}</button>
                 <button className="year-action" type="button" onClick={printYear}>{labels.print}</button>
+                <button className="year-action" type="button" onClick={downloadYear}>{labels.png}</button>
             </form>
         );
     }

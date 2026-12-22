@@ -19,7 +19,7 @@ You may share and adapt these materials, including for research, teaching and co
 
 Suggested attribution:
 
-> Zman HaShem — Calendar of Mercy, © 2026 Zman HaShem contributors, https://github.com/torah-sight/zman-hashem, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: [describe any changes].
+> Zman HaShem — Calendar of the Merciful One, © 2026 Zman HaShem contributors, https://github.com/torah-sight/zman-hashem, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: [describe any changes].
 
 ## Mathematical methods and facts
 

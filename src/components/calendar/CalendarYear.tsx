@@ -1,16 +1,14 @@
-import {calendar} from '@torah-sight/zman-hashem';
+import {calendar, RULE} from '@torah-sight/zman-hashem';
 import {ScopedAntiHookComponent} from '@react-carburetor/core';
 import type {JSX} from 'react';
 import {dateLabel} from '@/calendar/dateLabel';
 import {MonthCard} from '@/components/calendar/MonthCard';
 import {YearControls} from '@/components/calendar/YearControls';
+import {YearNavigation} from '@/components/calendar/YearNavigation';
 import {DICTIONARIES} from '@/i18n/dictionary/DICTIONARIES';
 import type {IDictionary} from '@/i18n/dictionary/IDictionary';
 import {yearToken} from '@/stores/calendar/yearToken';
 import {localeToken} from '@/stores/locale/localeToken';
-
-/** Zodiac symbols in order from Aries to Pisces. */
-const symbols = '♈♉♊♋♌♍♎♏♐♑♒♓';
 
 /**
  * Builds the month cards and the ten closing days.
@@ -24,7 +22,13 @@ function cards(cycle: ReturnType<typeof calendar>, labels: IDictionary['calendar
     const closing: JSX.Element[] = [];
 
     for (const month of cycle.months) {
-        result.push(<MonthCard key={month.month} {...month} labels={labels} today={today} />);
+        const card = <MonthCard key={month.month} {...month} labels={labels} today={today} />;
+
+        if (month.month === RULE.months) {
+            result.push(<div key="last" className="final-month">{card}</div>);
+        } else {
+            result.push(card);
+        }
     }
 
     for (let day = cycle.tailStart; day < cycle.next; day++) {
@@ -32,7 +36,7 @@ function cards(cycle: ReturnType<typeof calendar>, labels: IDictionary['calendar
         const current = day === today ? 'date' : undefined;
 
         closing.push(
-            <li key={day} className="closing-day" aria-current={current}>
+            <li key={day} className="closing-day" data-day={day} tabIndex={-1} aria-current={current}>
                 <span>{index + 1}. {labels.sefirot[index]}</span>
                 <bdi dir="ltr">{dateLabel(day)}</bdi>
             </li>,
@@ -61,10 +65,10 @@ export class CalendarYear extends ScopedAntiHookComponent {
 
         return (
             <section className="calendar-year">
-                <YearControls />
-                <h2 className="cycle-title" aria-live="polite">
-                    {symbols[cycle.sign]} {labels.signs[cycle.sign]} · <bdi dir="ltr">{endYear}</bdi>
-                </h2>
+                <div className="year-dock">
+                    <YearControls />
+                    <YearNavigation />
+                </div>
                 <p className="cycle-period">
                     <bdi dir="ltr">{dateLabel(cycle.start)} – {dateLabel(cycle.next - 1)}</bdi> · {days} {labels.days}
                 </p>

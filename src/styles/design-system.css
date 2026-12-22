@@ -34,6 +34,8 @@
   --color-neutral-ink: var(--palette-stone-100);
   --color-neutral-ink-subtle: var(--palette-stone-400);
   --color-neutral-edge: var(--palette-stone-800);
+  --color-accent-fill: var(--palette-gold-300);
+  --color-accent-on-fill: var(--palette-stone-950);
   --color-accent-wash: var(--palette-gold-950);
   --color-accent-wash-hover: var(--palette-gold-900);
   --color-accent-ink: var(--palette-gold-300);
@@ -51,6 +53,8 @@
   --color-neutral-ink: var(--palette-stone-900);
   --color-neutral-ink-subtle: var(--palette-stone-500);
   --color-neutral-edge: var(--palette-stone-200);
+  --color-accent-fill: var(--palette-gold-700);
+  --color-accent-on-fill: var(--palette-white);
   --color-accent-wash: var(--palette-gold-50);
   --color-accent-wash-hover: var(--palette-gold-100);
   --color-accent-ink: var(--palette-gold-700);
@@ -77,6 +81,12 @@
 }
 @utility tone-neutral-subtle {
   @apply text-neutral-ink-subtle focus-visible:outline-neutral-edge;
+}
+@utility tone-accent-solid {
+  @apply bg-accent-fill text-accent-on-fill;
+}
+@utility tone-accent-plain {
+  @apply text-accent-ink;
 }
 @utility tone-accent-soft {
   @apply bg-accent-wash hover:bg-accent-wash-hover text-accent-ink focus-visible:outline-accent-edge;
@@ -123,7 +133,7 @@
   @apply p-5 rounded-2xl border sm:p-6;
 }
 @utility type-brand {
-  @apply text-base font-semibold tracking-tight no-underline;
+  @apply text-sm sm:text-base font-semibold tracking-tight no-underline;
 }
 @utility type-chip {
   @apply text-sm font-medium no-underline;
@@ -147,7 +157,7 @@
   @apply sticky top-0 z-30;
 }
 @utility layout-screen-only {
-  @apply print:hidden;
+  @apply print:hidden!;
 }
 @utility layout-page {
   @apply flex flex-col;

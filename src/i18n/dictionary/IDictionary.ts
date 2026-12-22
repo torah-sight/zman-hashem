@@ -25,6 +25,56 @@ export interface IDictionary {
         /** Lead paragraph. */
         readonly lead: string;
     };
+    /** Calendar history and worked example. */
+    readonly guide: {
+        /** Main disclosure label. */
+        readonly title: string;
+        /** Headings and paragraphs in reading order. */
+        readonly chapters: readonly (readonly [string, ...string[]])[];
+        /** Caption for the optional mathematical details. */
+        readonly formulas: string;
+        /** Calendar model notation. */
+        readonly notation: string;
+        /** Year and month formula heading. */
+        readonly dates: string;
+        /** Sign formula heading. */
+        readonly zodiac: string;
+        /** Explanation of the classification step. */
+        readonly sectors: string;
+        /** Worked example for the selected cycle. */
+        readonly example: string;
+        /** Long month numbers. */
+        readonly longMonths: string;
+    };
+    /** Current day and bidirectional date conversion. */
+    readonly dates: {
+        /** Today label. */
+        readonly today: string;
+        /** Converter label. */
+        readonly converter: string;
+        /** Civil label. */
+        readonly civil: string;
+        /** Day label. */
+        readonly day: string;
+        /** Month label. */
+        readonly month: string;
+        /** Year label. */
+        readonly year: string;
+        /** Cycle label. */
+        readonly cycle: string;
+        /** Tail label. */
+        readonly tail: string;
+        /** Convert label. */
+        readonly convert: string;
+        /** Close label. */
+        readonly close: string;
+        /** Invalid label. */
+        readonly invalid: string;
+        /** Jump label. */
+        readonly jump: string;
+        /** Navigate to the conversion result. */
+        readonly openDate: string;
+    };
     /** Calendar labels. */
     readonly calendar: {
         /** Open the selected year. */
@@ -40,6 +90,12 @@ export interface IDictionary {
         readonly today: string;
         /** Print action. */
         readonly print: string;
+
+        /** Download a poster without navigation controls. */
+        readonly png: string;
+
+        /** PNG encoding failure. */
+        readonly pngError: string;
         /** Unit for day counts. */
         readonly days: string;
         /** Month number label. */

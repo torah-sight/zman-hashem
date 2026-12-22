@@ -47,13 +47,13 @@ function dayCells(props: IMonthProps): JSX.Element[] {
 
     for (let index = 0; index < props.length; index++) {
         const day = props.start + index;
-        const shabbat = (offset + index + 1) % weekdays.length === 0 ? true : undefined;
+        const shabbat = day !== props.today && (offset + index + 1) % weekdays.length === 0 ? true : undefined;
         const current = day === props.today ? 'date' : undefined;
 
         cells.push(
             <span className="month-day" key={day} data-shabbat={shabbat}
-                aria-current={current} title={dateLabel(day)}>
-                <small className="civil-label" dir="ltr">{dateLabel(day, false)}</small>
+                data-day={day} tabIndex={-1} aria-current={current} title={dateLabel(day)}>
+                <small className="civil-label" data-today={current} dir="ltr">{dateLabel(day, false)}</small>
                 <strong>{index + 1}</strong>
             </span>,
         );
@@ -72,11 +72,15 @@ export class MonthCard extends AntiHookComponent<IMonthProps> {
 
         return (
             <article className="month-card" data-month={month} dir="auto">
-                <p className="month-index">{labels.month} {month} · {length} {labels.days}</p>
-                <h3 className="mercy-name" lang="he" dir="rtl">{hebrew}</h3>
-                <p className="mercy-reading" dir="ltr">{transcription}</p>
-                <p className="mercy-meaning" dir="auto">{labels.attributes[month - 1]}</p>
-                <p className="month-period" dir="ltr">{dateLabel(start)} – {dateLabel(end)}</p>
+                <header className="month-heading">
+                    <div>
+                        <p className="month-index">{labels.month} {month} · {length} {labels.days}</p>
+                        <h3 className="mercy-name" lang="he" dir="rtl">{hebrew}</h3>
+                        <p className="mercy-reading" dir="ltr">{transcription}</p>
+                        <p className="mercy-meaning" dir="auto">{labels.attributes[month - 1]}</p>
+                    </div>
+                    <p className="month-period" dir="ltr">{dateLabel(start)} – {dateLabel(end)}</p>
+                </header>
                 <div className="month-week" dir="rtl">{dayCells(this.props)}</div>
             </article>
         );

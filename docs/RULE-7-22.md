@@ -1,4 +1,4 @@
-# Calendar of Mercy: the 7/22 rule
+# Calendar of the Merciful One: the 7/22 rule
 
 One solar counter sets the start of the year and the pattern of long months. Whole days set the leap count. The remainder starts the lunar counter. No year table is needed.
 

@@ -3,12 +3,17 @@
 חבילת TypeScript עצמאית ללא React, DOM, רשת או אפמריס. במאגר משתמשים ב־`workspace:*`. ‏Node.js 24 מריץ את הקוד ישירות.
 
 ```ts
-import {calendar, currentYear, RULE} from '@torah-sight/zman-hashem';
+import {calendar, currentYear, fromGregorian, toGregorian, RULE} from '@torah-sight/zman-hashem';
 
 const year = calendar(2026);
 const active = calendar(currentYear(new Date()));
 const firstDay = new Date(year.start * RULE.dayMs);
+const converted = fromGregorian(2026, 12, 6);
+const civil = toGregorian(2026, 13, 23);
+const lastSefirah = toGregorian(2026, null, 10);
 ```
+
+הפונקציות `fromGregorian(year, month, day)` ו־`toGregorian(endYear, month, day)` מונות ימים וחודשים החל מ־1. בימי הספירות החודש הוא `null`. תאריך לא תקין גורם ל־`RangeError`.
 
 `calendar(endYear)` מקבל את **שנת הסיום** בטווח ‎−3759…6240 ולא את שנת ההתחלה כמו בממשק הישן של AstroPort. שבר או שנה מחוץ לטווח גורמים ל־`RangeError`. קיימת שנת אפס.
 

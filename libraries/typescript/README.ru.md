@@ -3,12 +3,17 @@
 Самостоятельный пакет TypeScript без зависимостей от React, DOM, эфемерид и сети. В монорепозитории подключается как `workspace:*`. Исходники исполняются Node.js 24 без предварительной компиляции.
 
 ```ts
-import {calendar, currentYear, RULE} from '@torah-sight/zman-hashem';
+import {calendar, currentYear, fromGregorian, toGregorian, RULE} from '@torah-sight/zman-hashem';
 
 const year = calendar(2026);
 const active = calendar(currentYear(new Date()));
 const firstDay = new Date(year.start * RULE.dayMs);
+const converted = fromGregorian(2026, 12, 6);
+const civil = toGregorian(2026, 13, 23);
+const lastSefirah = toGregorian(2026, null, 10);
 ```
+
+`fromGregorian(year, month, day)` и `toGregorian(endYear, month, day)` нумеруют месяцы и дни с единицы. Для дней сфирот месяц равен `null`. Несуществующая дата вызывает `RangeError`.
 
 `calendar(endYear)` принимает **год окончания**, от −3759 до 6240 включительно. Это отличается от старого API AstroPort, где аргументом служил год начала. Передача дроби или значения за границей диапазона вызывает `RangeError`. Используется астрономическая нумерация с годом 0.
 

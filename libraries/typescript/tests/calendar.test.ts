@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {test} from 'node:test';
-import {calendar, currentYear} from '../src/index.ts';
+import {calendar, currentYear, fromGregorian, toGregorian} from '../src/index.ts';
 
 const fixture = new URL('./reference.txt', import.meta.url);
 const rows = readFileSync(fixture, 'utf8').trim().split(/\r?\n/).map(line => line.split(' ').map(Number));
@@ -91,4 +91,36 @@ test('Переход в новый цикл по UTC, границы диапа�
     assert.equal(currentYear(new Date('6240-12-31T00:00:00Z')), 6240);
     assert.equal(currentYear(new Date('0000-06-01T00:00:00Z')), 0);
     for (const year of [-3760, 6241, 1.5, NaN, Infinity]) assert.throws(() => calendar(year), RangeError);
+});
+
+test('round trips across leap days, closing days and astronomical year zero', () => {
+    for (const year of [-3759, -1, 0, 1, 42, 99, 1987, 2000, 2026, 2027, 6240]) {
+        const cycle = calendar(year);
+
+        for (let absolute = cycle.start; absolute < cycle.next; absolute++) {
+            const date = new Date(absolute * 86_400_000);
+            const civil = [date.getUTCFullYear(), date.getUTCMonth() + 1, date.getUTCDate()] as const;
+            const converted = fromGregorian(...civil);
+            const restored = toGregorian(year, converted.month, converted.day);
+
+            assert.equal(converted.endYear, year);
+            assert.equal(converted.month === null, absolute >= cycle.tailStart);
+            assert.equal(converted.absoluteDay, absolute);
+            assert.equal(restored.absoluteDay, absolute);
+            assert.deepEqual([restored.year, restored.month, restored.day], civil);
+        }
+    }
+
+    assert.equal(fromGregorian(2026, 12, 11).day, 1);
+    assert.equal(fromGregorian(2026, 12, 20).day, 10);
+    assert.equal(fromGregorian(2026, 12, 21).month, 1);
+    assert.equal(fromGregorian(1987, 11, 3).month, 12);
+    assert.throws(() => fromGregorian(2026, 2, 29), RangeError);
+    assert.throws(() => fromGregorian(-3760, 1, 1), RangeError);
+    assert.throws(() => fromGregorian(6240, 12, 31), RangeError);
+    assert.throws(() => toGregorian(2026, 1, 28), RangeError);
+    assert.throws(() => toGregorian(2026, null, 11), RangeError);
+    assert.throws(() => toGregorian(2026, 14, 1), RangeError);
+    assert.throws(() => toGregorian(2026, 2, 0), RangeError);
+    assert.throws(() => toGregorian(2026, 2, 1.5), RangeError);
 });
