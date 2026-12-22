@@ -1,0 +1,5 @@
+packages:
+  - libraries/typescript
+
+minimumReleaseAgeExclude:
+  - '@react-carburetor/*'
