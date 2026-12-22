@@ -2,9 +2,9 @@
 
 The name uses the Moon sign at the December solstice, not the rounded [calendar date](RULE-7-22.md). For Capricorn 2026 use `startYear = 2025`.
 
-All 10,000 names for −3760…6239 match AstroPort. No table or previous year is needed. Fitting and checking used the same sample; this is not a prediction beyond it.
+All 10,000 names for −3760…6239 match the astronomical reference. No table or previous year is needed. Fitting and checking used the same sample; this is not a prediction beyond it.
 
-Site implementation: [zodiacIndex.ts](../libraries/typescript/src/zodiacIndex.ts). Comparison tool: AstroPort.
+Site implementation: [zodiacIndex.ts](../libraries/typescript/src/zodiacIndex.ts).
 
 ## 1. Year and units
 
@@ -129,17 +129,16 @@ The reference is 287.295354°. Only the sign matches exactly. Do not use `sector
 
 The smallest sector margin is 1.32 arcseconds in year −43. It is not astronomical accuracy. Use double precision, refit weights if changing the wave, and recheck all years.
 
-From Gemini, 5805 steps of +4 and 4194 of +5 modulo 12 fit in 1250 bytes plus the first sign. Decoding is checked but the formula needs no table.
+From Gemini, 5805 steps of +4 and 4194 of +5 modulo 12 fit in 1250 bytes plus the first sign. The formula needs no table.
 
-### Reproduce in the separate AstroPort repository
+### Verify the public reference
 
-Use PHP with engine dependencies, full blended splines and Node.js with TypeScript support. Skip the export if the CSV exists.
+From the repository root with Node.js 24, run the library tests against `libraries/typescript/tests/reference.txt`.
 
 ```sh
-(set -C; php dev/calendar/collectBoundaries.php -3760 6239 --zodiac > dump_data/calendar/zodiac-10000.csv)
-node calendar13/test/tools/checkZodiac.ts
+node --test libraries/typescript/tests/calendar.test.ts
 ```
 
-CSV: `year,moon_deg,moon_sign`. The tool checks year order, longitude sector and all three models. It stops at the first mismatch. Supply 10,000 rows without a closing year.
+The test reads the reference sign and month lengths, checks each date within one day and requires every sign to match.
 
 © 2026 Zman HaShem contributors · [CC BY 4.0](../LICENSE.md).

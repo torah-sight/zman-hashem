@@ -3,7 +3,7 @@
 
 One solar counter sets the start of the year and the pattern of long months. Whole days set the leap count. The remainder starts the lunar counter. No year table is needed.
 
-Based on AstroPort. This rule computes dates. The [year name](ZODIAC.md) follows the Moon at the December solstice.
+This rule computes dates. The [year name](ZODIAC.md) follows the Moon at the December solstice.
 
 ## In words
 
@@ -33,7 +33,7 @@ The first and last boundaries override the ordinary carry rule.
 
 Один солнечный счётчик определяет и начало года, и расположение длинных месяцев. Его целая часть задаёт накопленные дополнительные сутки, а дробная — начальное положение лунного счётчика. Таблица конструкций не нужна.
 
-Модель сайта основана на исследовании AstroPort. Она задаёт **даты**, но не вычисляет зодиакальное имя года. Имя по-прежнему определяется положением Луны в момент зимнего солнцестояния. Знак сайта вычисляется [арифметической формулой](ZODIAC.ru.md).
+Модель сайта задаёт **даты**, но не вычисляет зодиакальное имя года. Имя по-прежнему определяется положением Луны в момент зимнего солнцестояния. Знак сайта вычисляется [арифметической формулой](ZODIAC.ru.md).
 
 ## Правило словами
 
@@ -63,7 +63,7 @@ The first and last boundaries override the ordinary carry rule.
 
 מונה שמש אחד קובע את תחילת השנה ואת סדר החודשים הארוכים. הימים השלמים קובעים את מניין ימי העיבור והשארית מאתחלת את מונה הירח. אין צורך בטבלת שנים.
 
-מבוסס על AstroPort. הכלל מחשב תאריכים. [שם השנה](ZODIAC.he.md) נקבע לפי הירח בעת היפוך דצמבר.
+הכלל מחשב תאריכים. [שם השנה](ZODIAC.he.md) נקבע לפי הירח בעת היפוך דצמבר.
 
 ## הכלל במילים
 

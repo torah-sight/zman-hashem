@@ -2,6 +2,7 @@ import {ScopedAntiHookComponent} from '@react-carburetor/core';
 import {calendar, RULE} from '@torah-sight/zman-hashem';
 import type {JSX} from 'react';
 import {dateLabel} from '@/calendar/dateLabel';
+import {YearPatterns} from '@/components/calendar/YearPatterns';
 import {DICTIONARIES} from '@/i18n/dictionary/DICTIONARIES';
 import {yearToken} from '@/stores/calendar/yearToken';
 import {localeToken} from '@/stores/locale/localeToken';
@@ -114,6 +115,7 @@ export class CalendarGuide extends ScopedAntiHookComponent {
                 <summary className="guide-summary">{guide.title}</summary>
                 {historySections(guide.chapters)}
                 {example(endYear, locale)}
+                <YearPatterns />
                 <details className="guide-formulas">
                     <summary className="guide-summary">{guide.formulas}</summary>
                     <p>{guide.notation}</p>

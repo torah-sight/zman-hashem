@@ -13,18 +13,17 @@ The reference is 287.295354°. Only the sign matches exactly. Do not use `sector
 
 The smallest sector margin is 1.32 arcseconds in year −43. It is not astronomical accuracy. Use double precision, refit weights if changing the wave, and recheck all years.
 
-From Gemini, 5805 steps of +4 and 4194 of +5 modulo 12 fit in 1250 bytes plus the first sign. Decoding is checked but the formula needs no table.
+From Gemini, 5805 steps of +4 and 4194 of +5 modulo 12 fit in 1250 bytes plus the first sign. The formula needs no table.
 
-### Reproduce in the separate AstroPort repository
+### Verify the public reference
 
-Use PHP with engine dependencies, full blended splines and Node.js with TypeScript support. Skip the export if the CSV exists.
+From the repository root with Node.js 24, run the library tests against `libraries/typescript/tests/reference.txt`.
 
 ```sh
-(set -C; php dev/calendar/collectBoundaries.php -3760 6239 --zodiac > dump_data/calendar/zodiac-10000.csv)
-node calendar13/test/tools/checkZodiac.ts
+node --test libraries/typescript/tests/calendar.test.ts
 ```
 
-CSV: `year,moon_deg,moon_sign`. The tool checks year order, longitude sector and all three models. It stops at the first mismatch. Supply 10,000 rows without a closing year.
+The test reads the reference sign and month lengths, checks each date within one day and requires every sign to match.
 
 © 2026 Zman HaShem contributors · [CC BY 4.0](../LICENSE.md).
 >>>>> lang=ru
@@ -42,18 +41,17 @@ CSV: `year,moon_deg,moon_sign`. The tool checks year order, longitude sector and
 
 Минимальный запас арифметической модели — около 1.32 угловой секунды в году −43. Это расстояние **вычисленного значения** до края его сектора, а не ошибка астрономического измерения. При переносе на другую платформу используйте двойную точность и повторите полную сверку. Подмена синуса волной без замены коэффициентов не эквивалентна этой модели.
 
-В эталоне первый знак — Близнецы. Все 9999 переходов составили +4 (5805 раз) или +5 (4194 раза) по модулю 12. Можно сохранить их в 1250 байтах и задать первый знак отдельно. Инструмент дополнительно проверяет обратное декодирование. Самой формуле этот ряд не нужен.
+В эталоне первый знак — Близнецы. Все 9999 переходов составили +4 (5805 раз) или +5 (4194 раза) по модулю 12. Можно сохранить их в 1250 байтах и задать первый знак отдельно. Самой формуле этот ряд не нужен.
 
-### Как воспроизвести из корня отдельного репозитория AstroPort
+### Как проверить по открытому эталону
 
-Нужны PHP с зависимостями движка, сплайны `blended` с покрытием всех дат и Node.js с поддержкой запуска TypeScript. Сначала получите эталон в отсутствующий файл. Если он уже есть, достаточно второй команды.
+Из корня репозитория запустите тесты библиотеки в Node.js 24. Эталон уже включён в `libraries/typescript/tests/reference.txt`.
 
 ```sh
-(set -C; php dev/calendar/collectBoundaries.php -3760 6239 --zodiac > dump_data/calendar/zodiac-10000.csv)
-node calendar13/test/tools/checkZodiac.ts
+node --test libraries/typescript/tests/calendar.test.ts
 ```
 
-CSV содержит `year,moon_deg,moon_sign`. Для каждой строки проверяются порядок лет, соответствие знака исходной долготе и совпадение всех трёх формул. При первом расхождении инструмент завершает работу с ошибкой. Нужны именно 10 000 строк данных без дополнительного замыкающего года.
+Проверка восстанавливает даты по маскам длинных месяцев и сравнивает их с расчётом. Допуск для каждой даты — одни сутки, для знака — нулевой.
 
 Текст: © 2026 Zman HaShem contributors · [CC BY 4.0](../LICENSE.ru.md).
 >>>>> lang=he
@@ -71,17 +69,16 @@ CSV содержит `year,moon_deg,moon_sign`. Для каждой строки
 
 המרחק הקטן ביותר מגבול הוא 1.32 שניות קשת בשנת ‎−43. אין זה דיוק אסטרונומי. יש להשתמש בדיוק כפול, לכייל מחדש בשינוי הגל ולבדוק את כל השנים.
 
-מתאומים מתקבלים 5805 צעדים של 4 ועוד 4194 של 5 מודולו 12. נדרשים 1250 בתים והמזל הראשון. הפענוח נבדק אך הנוסחה אינה זקוקה לטבלה.
+מתאומים מתקבלים 5805 צעדים של 4 ועוד 4194 של 5 מודולו 12. נדרשים 1250 בתים והמזל הראשון. הנוסחה אינה זקוקה לטבלה.
 
-### שחזור במאגר AstroPort הנפרד
+### בדיקה מול נתוני הייחוס הפתוחים
 
-נדרשים PHP עם תלויות המנוע, נתוני blended מלאים ו־Node.js שתומך ב־TypeScript. אם הקובץ קיים מדלגים על הייצוא.
+משורש המאגר מריצים את בדיקות הספרייה עם Node.js 24. נתוני הייחוס נמצאים בקובץ `libraries/typescript/tests/reference.txt`.
 
 ```sh
-(set -C; php dev/calendar/collectBoundaries.php -3760 6239 --zodiac > dump_data/calendar/zodiac-10000.csv)
-node calendar13/test/tools/checkZodiac.ts
+node --test libraries/typescript/tests/calendar.test.ts
 ```
 
-מבנה הקובץ: `year,moon_deg,moon_sign`. הכלי בודק את סדר השנים, המזל לפי האורך ואת שלושת המודלים ועוצר באי־התאמה הראשונה. יש לספק 10,000 שורות ללא שנת סיום נוספת.
+הבדיקה משחזרת את התאריכים ממסכות החודשים הארוכים. הסטייה המותרת היא יום אחד לכל תאריך וללא סטייה במזל.
 
 © 2026 Zman HaShem contributors · [CC BY 4.0](../LICENSE.he.md).

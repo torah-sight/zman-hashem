@@ -28,7 +28,7 @@ No copyright restrictions are asserted over mathematical ideas, formulas, method
 
 ## Third-party material
 
-These grants do not relicense third-party software, fonts, pre-existing texts, external data or public-domain material. See [third-party notices](THIRD-PARTY-NOTICES.md). The underlying JPL ephemerides and AstroPort spline files are not distributed in this repository.
+These grants do not relicense third-party software, fonts, pre-existing texts, external data or public-domain material. See [third-party notices](THIRD-PARTY-NOTICES.md). The underlying JPL ephemerides and the source spline files are not distributed in this repository.
 >>>>> lang=ru
 # Zman HaShem — лицензирование
 
@@ -59,7 +59,7 @@ These grants do not relicense third-party software, fonts, pre-existing texts, e
 
 ## Сторонние материалы
 
-[Сторонние компоненты](THIRD-PARTY-NOTICES.ru.md), шрифты, ранее созданные тексты, внешние данные и общественное достояние не перелицензируются. Эфемериды JPL и файлы сплайнов AstroPort в репозиторий не включены.
+[Сторонние компоненты](THIRD-PARTY-NOTICES.ru.md), шрифты, ранее созданные тексты, внешние данные и общественное достояние не перелицензируются. Эфемериды JPL и исходные файлы сплайнов в репозиторий не включены.
 >>>>> lang=he
 # רישוי Zman HaShem
 
@@ -90,4 +90,4 @@ These grants do not relicense third-party software, fonts, pre-existing texts, e
 
 ## צדדים שלישיים
 
-אין שינוי ברישיון של [רכיבי צד שלישי](THIRD-PARTY-NOTICES.he.md), גופנים, טקסטים קיימים, מידע חיצוני ונחלת הכלל. נתוני JPL וקובצי הספליין של AstroPort אינם מופצים במאגר.
+אין שינוי ברישיון של [רכיבי צד שלישי](THIRD-PARTY-NOTICES.he.md), גופנים, טקסטים קיימים, מידע חיצוני ונחלת הכלל. נתוני JPL וקובצי הספליין המקוריים אינם מופצים במאגר.

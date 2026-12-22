@@ -45,7 +45,7 @@ it('скачивает показанный год без формы и осво
         field.value = '1987';
         expect(button.textContent).toBe('Скачать PNG');
         await page.act(() => button.click());
-        expect(path).toHaveBeenCalledWith(root.querySelector('.zodiac-icon path')!.getAttribute('d'));
+        expect(path).toHaveBeenCalledWith(root.querySelector('.cycle-title .zodiac-icon path')!.getAttribute('d'));
         expect(save).toHaveBeenCalledWith(`zman-hashem-${year}-ru.png`);
         const painted = text.mock.calls.map(call => call[0]);
         expect(painted).toContain('И очищающий');

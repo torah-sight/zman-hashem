@@ -1,0 +1,33 @@
+@utility shape-matrix {
+  @apply w-full max-w-xl mx-auto;
+}
+@utility layout-matrix {
+  @apply table-fixed;
+}
+@utility type-matrix {
+  @apply text-center tabular-nums text-xs sm:text-base leading-loose;
+}
+@utility shape-group-gap {
+  @apply h-3;
+}
+@utility shape-table {
+  @apply w-full;
+}
+@utility shape-year-cell {
+  @apply py-2 px-0.5 sm:px-2;
+}
+@utility type-neighbor {
+  @apply text-center tabular-nums text-xs sm:text-base break-words;
+}
+@layer components {
+  .year-patterns { @apply shape-chapter layout-stack tone-neutral-plain; }
+  .matrix-key { @apply type-date tone-neutral-plain; }
+  .year-matrix { @apply shape-matrix layout-matrix type-matrix tone-neutral-plain; }
+  .matrix-gap { @apply shape-group-gap tone-neutral-plain; }
+  .year-pattern-row {
+    @apply tone-neutral-plain;
+    &[aria-current="true"] { @apply tone-accent-soft; }
+  }
+  .neighbor-table { @apply shape-table type-neighbor tone-neutral-plain; }
+  .year-cell { @apply shape-year-cell tone-neutral-plain; }
+}

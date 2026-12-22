@@ -3,7 +3,7 @@ Start: 21.12.2025. At month four, `16 + 7 * 4 = 44` adds the second day. The clo
 
 ## Checking 10,000 years
 
-AstroPort, solstices −3760 to 6240, solar days at 35.2354° E. Compare absolute dates separately; the one-day tolerances do not add up.
+JPL DE441, solstices −3760 to 6240, solar days at 35.2354° E. Compare absolute dates separately; the one-day tolerances do not add up.
 
 | Measure | One less | Exact | One more | Outside tolerance |
 |---|---:|---:|---:|---:|
@@ -15,13 +15,13 @@ AstroPort, solstices −3760 to 6240, solar days at 35.2354° E. Compare absolut
 
 13 patterns; 1,229 full matches including the next start. No extrapolation guarantee.
 
-From AstroPort use `dev/calendar/collectBoundaries.php` to produce `dump_data/calendar/boundaries-1-7000.csv` (−3760…3239) and `dump_data/calendar/boundaries-7000-10001.csv` (3239…6240). The shared date must agree.
+From the repository root with Node.js 24, run the library tests against `libraries/typescript/tests/reference.txt`.
 
 ```sh
-node calendar13/test/tools/checkMillennia.ts
+node --test libraries/typescript/tests/calendar.test.ts
 ```
 
-Read `7/22`. `cubic` uses fixed month patterns; `original` uses 26/107. `failedYears` counts years outside tolerance.
+The test reads the reference sign and month lengths, checks each date within one day and requires every sign to match.
 
 © 2026 Zman HaShem contributors · [CC BY 4.0](../LICENSE.md).
 >>>>> lang=ru
@@ -29,7 +29,7 @@ Read `7/22`. `cubic` uses fixed month patterns; `original` uses 26/107. `failedY
 
 ## Проверка на 10 000 полных лет
 
-Эталон AstroPort — от солнцестояния −3760 года до солнцестояния 6240 года. События переведены в солнечные сутки опорного меридиана 35,2354° в. д. Ошибка — календарная дата минус эталонная. Каждую дату сравниваем отдельно: допуск начала года и допуск месяца не складываются.
+Астрономический эталон на основе JPL DE441 — от солнцестояния −3760 года до солнцестояния 6240 года. События переведены в солнечные сутки опорного меридиана 35,2354° в. д. Ошибка — календарная дата минус эталонная. Каждую дату сравниваем отдельно: допуск начала года и допуск месяца не складываются.
 
 | Что сравнивается | На сутки меньше | Точно | На сутки больше | Вне допуска |
 |---|---:|---:|---:|---:|
@@ -41,13 +41,13 @@ Read `7/22`. `cubic` uses fixed month patterns; `original` uses 26/107. `failedY
 
 Получилось 13 различных наборов длинных месяцев. В 1229 годах совпали все границы, включая начало следующего года. Это результаты на указанной выборке, а не гарантия для других эпох.
 
-Для повторения из корня AstroPort нужны две локальные выгрузки `dev/calendar/collectBoundaries.php`: `dump_data/calendar/boundaries-1-7000.csv` (−3760…3239) и `dump_data/calendar/boundaries-7000-10001.csv` (3239…6240). Солнцестояние 3239 года должно совпасть в обеих частях.
+Из корня репозитория запустите тесты библиотеки в Node.js 24. Эталон уже включён в `libraries/typescript/tests/reference.txt`.
 
 ```sh
-node calendar13/test/tools/checkMillennia.ts
+node --test libraries/typescript/tests/calendar.test.ts
 ```
 
-Строка `7/22` содержит результат этой модели. `cubic` использует тот же солнечный счётчик, но два фиксированных шаблона месяцев. `original` — прежнее правило 26/107. Поле `failedYears` считает годы с нарушением допуска, а не все годы с ненулевым отклонением.
+Проверка восстанавливает даты по маскам длинных месяцев и сравнивает их с расчётом. Допуск для каждой даты — одни сутки, для знака — нулевой.
 
 Текст: © 2026 Zman HaShem contributors · [CC BY 4.0](../LICENSE.ru.md).
 >>>>> lang=he
@@ -55,7 +55,7 @@ node calendar13/test/tools/checkMillennia.ts
 
 ## בדיקת 10,000 שנים
 
-AstroPort, היפוכי החורף משנת ‎−3760 עד 6240, ימי שמש בקו אורך 35.2354° מזרח. לכל תאריך סטייה מותרת של יום אחד ללא הצטברות.
+JPL DE441, היפוכי החורף משנת ‎−3760 עד 6240, ימי שמש בקו אורך 35.2354° מזרח. לכל תאריך סטייה מותרת של יום אחד ללא הצטברות.
 
 | מדד | פחות יום | מדויק | יותר יום | מחוץ לסף |
 |---|---:|---:|---:|---:|
@@ -67,12 +67,12 @@ AstroPort, היפוכי החורף משנת ‎−3760 עד 6240, ימי שמש 
 
 13 תבניות, 1,229 התאמות מלאות כולל תחילת השנה הבאה. אין הבטחה מחוץ לטווח.
 
-ב־AstroPort יוצרים באמצעות `dev/calendar/collectBoundaries.php` את `dump_data/calendar/boundaries-1-7000.csv` (‎−3760…3239) ואת `dump_data/calendar/boundaries-7000-10001.csv` (3239…6240). הגבול המשותף חייב להיות זהה.
+משורש המאגר מריצים את בדיקות הספרייה עם Node.js 24. נתוני הייחוס נמצאים בקובץ `libraries/typescript/tests/reference.txt`.
 
 ```sh
-node calendar13/test/tools/checkMillennia.ts
+node --test libraries/typescript/tests/calendar.test.ts
 ```
 
-קוראים את `7/22`. ‏`cubic` משתמש בתבניות קבועות, `original` בכלל 26/107. ‏`failedYears` מונה שנים שחורגות מהסף.
+הבדיקה משחזרת את התאריכים ממסכות החודשים הארוכים. הסטייה המותרת היא יום אחד לכל תאריך וללא סטייה במזל.
 
 © 2026 Zman HaShem contributors · [CC BY 4.0](../LICENSE.he.md).

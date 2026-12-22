@@ -15,7 +15,7 @@ const lastSefirah = toGregorian(2026, null, 10);
 
 הפונקציות `fromGregorian(year, month, day)` ו־`toGregorian(endYear, month, day)` מונות ימים וחודשים החל מ־1. בימי הספירות החודש הוא `null`. תאריך לא תקין גורם ל־`RangeError`.
 
-`calendar(endYear)` מקבל את **שנת הסיום** בטווח ‎−3759…6240 ולא את שנת ההתחלה כמו בממשק הישן של AstroPort. שבר או שנה מחוץ לטווח גורמים ל־`RangeError`. קיימת שנת אפס.
+`calendar(endYear)` מקבל את **שנת הסיום** בטווח ‎−3759…6240. שבר או שנה מחוץ לטווח גורמים ל־`RangeError`. קיימת שנת אפס.
 
 `start`, `tailStart`, `next` הם ימים מאז 01.01.1970. יש 13 רשומות `{month, start, length}` ב־`months` החל מ־1. עשרת ימי הספירות נמצאים בטווח `[tailStart, next)`. ‏`sign` מטלה (0) עד דגים (11). גדי 2026 הוא 9. `currentYear(date)` משתמש ב־UTC ומוגבל לטווח הנתמך.
 
@@ -25,7 +25,7 @@ const lastSefirah = toGregorian(2026, null, 10);
 
 משורש הפרויקט: `pnpm --dir libraries/typescript test` או `pnpm --dir libraries/typescript run test:coverage`. נתוני הבדיקה אינם משמשים בזמן הריצה.
 
-`tests/reference.txt` מבוסס על AstroPort `collectBoundaries.php`, ‏DE441, קו אורך 35.2354° מזרח. העמודות: שנת סיום, יום ראשון, מסכת חודשים ארוכים מהסיבית הנמוכה ומזל לפי אורך הירח. בשורה האחרונה רק השנה והיום הבאים.
+`tests/reference.txt` מבוסס על JPL DE441, קו אורך 35.2354° מזרח. העמודות: שנת סיום, יום ראשון, מסכת חודשים ארוכים מהסיבית הנמוכה ומזל לפי אורך הירח. בשורה האחרונה רק השנה והיום הבאים.
 
 בודקים 10,000 מזלות במדויק, 130,000 גבולות בסטייה של יום לכל היותר, אורכים, רציפות והתאמה מלאה של גדי 2026. אין הבטחה מחוץ לטווח.
 

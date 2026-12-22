@@ -1,4 +1,6 @@
 /** @rstest-environment jsdom */
+import {calendar} from '@torah-sight/zman-hashem';
+import {yearType} from '@/calendar/yearType';
 import {expect, it, rs} from '@rstest/core';
 import {mountPage, resetDocument} from '../helpers/mountPage';
 import {renderPages} from '@/entry/server';
@@ -8,7 +10,11 @@ it('все языки содержат полный статический сн�
         const root = document.createElement('div');
         root.innerHTML = page.html;
         expect(root.querySelectorAll('[data-month]')).toHaveLength(13);
-        expect(root.querySelectorAll('.guide-chapter')).toHaveLength(6);
+        expect(root.querySelectorAll('.guide-chapter')).toHaveLength(7);
+        expect(root.querySelectorAll('.year-matrix .year-pattern-row')).toHaveLength(13);
+        expect(root.querySelectorAll('.year-matrix td')).toHaveLength(169);
+        expect(root.querySelector('.year-matrix [aria-current] th')?.textContent).toBe('10');
+        expect(root.querySelector('.neighbor-table [aria-current] td:last-child')?.textContent).toBe('365');
         expect(root.querySelectorAll('.year-dock .cycle-arrow')).toHaveLength(2);
         expect(root.querySelector('.year-dock .year-controls')).not.toBeNull();
         expect(root.querySelector('.site-footer .repository-link')?.getAttribute('href'))
@@ -49,6 +55,11 @@ it('переключает годы и язык без потери выбора
         expect(root.querySelector('.cycle-title')?.textContent).toContain('Козерог');
         await page.act(() => arrows()[0]!.click());
         expect(input().valueAsNumber).toBe(2027);
+        const rows = root.querySelectorAll<HTMLTableRowElement>('.neighbor-table tbody tr');
+        expect(Array.from(rows, row => row.cells[0]!.textContent)).toEqual(['2025', '2026', '2027', '2028', '2029']);
+        expect(rows[2]!.textContent).toContain('И очищающий');
+        expect(rows[2]!.textContent).toContain('366');
+        expect(root.querySelector('.year-matrix [aria-current] th')?.textContent).toBe('13');
         expect(guide.querySelector('.guide-example')?.textContent).toContain('Телец · 2027');
         expect(buttons()[1]!.textContent).toBe(`Текущий год – ${active}`);
         expect(arrows()[0]!.textContent).toBe('←');
@@ -67,4 +78,15 @@ it('переключает годы и язык без потери выбора
         print.mockRestore();
         await page.unmount();
     }
+});
+
+it('classifies all 10,000 years by the long months in the guide', () => {
+    const counts = Array<number>(13).fill(0);
+
+    for (let year = -3759; year <= 6240; year++) {
+        const type = yearType(calendar(year));
+        counts[type - 1] = counts[type - 1]! + 1;
+    }
+
+    expect(counts).toEqual([455, 453, 455, 451, 1821, 457, 452, 456, 2267, 306, 152, 453, 1822]);
 });

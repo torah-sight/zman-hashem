@@ -27,4 +27,4 @@ No copyright restrictions are asserted over mathematical ideas, formulas, method
 
 ## Third-party material
 
-These grants do not relicense third-party software, fonts, pre-existing texts, external data or public-domain material. See [third-party notices](THIRD-PARTY-NOTICES.md). The underlying JPL ephemerides and AstroPort spline files are not distributed in this repository.
+These grants do not relicense third-party software, fonts, pre-existing texts, external data or public-domain material. See [third-party notices](THIRD-PARTY-NOTICES.md). The underlying JPL ephemerides and the source spline files are not distributed in this repository.

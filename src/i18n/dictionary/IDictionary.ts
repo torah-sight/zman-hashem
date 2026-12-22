@@ -31,6 +31,24 @@ export interface IDictionary {
         readonly title: string;
         /** Headings and paragraphs in reading order. */
         readonly chapters: readonly (readonly [string, ...string[]])[];
+        /** Heading for the year patterns. */
+        readonly patterns: string;
+        /** How to read the rows, columns and circles. */
+        readonly legend: string;
+        /** Year pattern label. */
+        readonly pattern: string;
+        /** Nearby cycles. */
+        readonly nearby: string;
+        /** Moon sign column. */
+        readonly zodiacColumn: string;
+        /** Short pattern label. */
+        readonly typeColumn: string;
+        /** Length of the year in days. */
+        readonly dayColumn: string;
+        /** Attribute of the year. */
+        readonly attribute: string;
+        /** How the attributes are assigned. */
+        readonly mapping: string;
         /** Caption for the optional mathematical details. */
         readonly formulas: string;
         /** Calendar model notation. */

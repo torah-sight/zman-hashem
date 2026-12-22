@@ -2,7 +2,7 @@
 
 One solar counter sets the start of the year and the pattern of long months. Whole days set the leap count. The remainder starts the lunar counter. No year table is needed.
 
-Based on AstroPort. This rule computes dates. The [year name](ZODIAC.md) follows the Moon at the December solstice.
+This rule computes dates. The [year name](ZODIAC.md) follows the Moon at the December solstice.
 
 ## In words
 
@@ -183,7 +183,7 @@ Start: 21.12.2025. At month four, `16 + 7 * 4 = 44` adds the second day. The clo
 
 ## Checking 10,000 years
 
-AstroPort, solstices −3760 to 6240, solar days at 35.2354° E. Compare absolute dates separately; the one-day tolerances do not add up.
+JPL DE441, solstices −3760 to 6240, solar days at 35.2354° E. Compare absolute dates separately; the one-day tolerances do not add up.
 
 | Measure | One less | Exact | One more | Outside tolerance |
 |---|---:|---:|---:|---:|
@@ -195,12 +195,12 @@ AstroPort, solstices −3760 to 6240, solar days at 35.2354° E. Compare absolut
 
 13 patterns; 1,229 full matches including the next start. No extrapolation guarantee.
 
-From AstroPort use `dev/calendar/collectBoundaries.php` to produce `dump_data/calendar/boundaries-1-7000.csv` (−3760…3239) and `dump_data/calendar/boundaries-7000-10001.csv` (3239…6240). The shared date must agree.
+From the repository root with Node.js 24, run the library tests against `libraries/typescript/tests/reference.txt`.
 
 ```sh
-node calendar13/test/tools/checkMillennia.ts
+node --test libraries/typescript/tests/calendar.test.ts
 ```
 
-Read `7/22`. `cubic` uses fixed month patterns; `original` uses 26/107. `failedYears` counts years outside tolerance.
+The test reads the reference sign and month lengths, checks each date within one day and requires every sign to match.
 
 © 2026 Zman HaShem contributors · [CC BY 4.0](../LICENSE.md).
