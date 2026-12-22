@@ -3,6 +3,7 @@ import {calendar, RULE} from '@torah-sight/zman-hashem';
 import type {JSX} from 'react';
 import {dateLabel} from '@/calendar/dateLabel';
 import {YearPatterns} from '@/components/calendar/YearPatterns';
+import {InfoDialog} from '@/components/controls/InfoDialog';
 import {DICTIONARIES} from '@/i18n/dictionary/DICTIONARIES';
 import {yearToken} from '@/stores/calendar/yearToken';
 import {localeToken} from '@/stores/locale/localeToken';
@@ -50,7 +51,7 @@ sector = score − 360 × floor(score / 360)
 signIndex = floor(sector / 30)`;
 
 /**
- * Render the history in document order, including without JavaScript.
+ * Keep each topic independently expandable.
  *
  * @param chapters - localized headings and paragraphs
  */
@@ -65,10 +66,10 @@ function historySections(chapters: readonly (readonly [string, ...string[]])[]):
         }
 
         sections.push(
-            <section key={heading} className="guide-chapter">
-                <h3 className="guide-heading">{heading}</h3>
-                {body}
-            </section>,
+            <details key={heading} className="guide-chapter">
+                <summary className="chapter-summary">{heading}</summary>
+                <div className="chapter-body">{body}</div>
+            </details>,
         );
     }
 
@@ -102,7 +103,7 @@ function example(endYear: number, locale: keyof typeof DICTIONARIES): JSX.Elemen
     );
 }
 
-/** The disclosure stays open across year and language changes. */
+/** Calendar history, year patterns and formulas in a dedicated dialog. */
 export class CalendarGuide extends ScopedAntiHookComponent {
     /** Render the narrative first and the optional formulas last. */
     public override render() {
@@ -111,13 +112,16 @@ export class CalendarGuide extends ScopedAntiHookComponent {
         const {guide} = DICTIONARIES[locale];
 
         return (
-            <details className="calendar-guide">
-                <summary className="guide-summary">{guide.title}</summary>
+            <InfoDialog id="calendar-guide" title={guide.title}>
+                <p className="guide-intro">{guide.introduction}</p>
                 {historySections(guide.chapters)}
                 {example(endYear, locale)}
-                <YearPatterns />
-                <details className="guide-formulas">
-                    <summary className="guide-summary">{guide.formulas}</summary>
+                <details className="guide-chapter">
+                    <summary className="chapter-summary">{guide.patterns} · {guide.nearby}</summary>
+                    <YearPatterns />
+                </details>
+                <details className="guide-chapter">
+                    <summary className="chapter-summary">{guide.formulas}</summary>
                     <p>{guide.notation}</p>
                     <h3 className="guide-heading">{guide.dates}</h3>
                     <pre className="guide-code" dir="ltr">{dates}</pre>
@@ -125,7 +129,7 @@ export class CalendarGuide extends ScopedAntiHookComponent {
                     <p>{guide.sectors}</p>
                     <pre className="guide-code" dir="ltr">{zodiac}</pre>
                 </details>
-            </details>
+            </InfoDialog>
         );
     }
 }

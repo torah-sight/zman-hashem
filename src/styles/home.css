@@ -1,5 +1,5 @@
 @utility type-display {
-  @apply text-3xl font-bold tracking-tight sm:text-5xl text-center;
+  @apply text-xl font-semibold tracking-tight sm:text-3xl text-center;
 }
 @utility layout-year-dock {
   @apply sticky top-[var(--header-height,0px)] z-20 print:static;
@@ -93,10 +93,10 @@
   @apply rounded-full border px-3 h-9 w-28;
 }
 @utility shape-guide-toggle {
-  @apply rounded-2xl border px-5 py-4 my-2 bg-linear-to-r;
+  @apply rounded-full border px-2 sm:px-3 py-2 bg-linear-to-r;
 }
 @utility effect-guide-glow {
-  @apply shadow-lg hover:shadow-xl;
+  @apply shadow-sm hover:shadow-md;
 }
 @utility motion-guide {
   @apply transition-shadow duration-300 motion-reduce:transition-none;
@@ -106,7 +106,16 @@
   @apply from-accent-edge/20 via-accent-edge/5 to-accent-edge/15;
 }
 @utility shape-guide {
-  @apply mx-auto max-w-3xl w-full;
+  @apply m-auto w-[94vw] max-w-3xl max-h-[88dvh] rounded-3xl border;
+}
+@utility layout-guide-panel {
+  @apply overflow-y-auto overscroll-contain;
+}
+@utility type-guide-button {
+  @apply text-xs sm:text-sm font-medium text-center;
+}
+@utility layout-hero {
+  @apply flex flex-col items-center gap-1;
 }
 @utility shape-chapter {
   @apply my-6 ps-5 border-s-2;
@@ -123,20 +132,48 @@
 @utility shape-formula {
   @apply p-3 my-4 rounded-xl;
 }
+@utility shape-info-padding {
+  @apply px-4 py-3 sm:px-6 sm:py-4;
+}
+@utility shape-fact {
+  @apply py-2 border-b;
+}
+@utility layout-fact {
+  @apply flex items-baseline justify-between gap-3;
+}
+@utility type-fact {
+  @apply font-semibold text-end tabular-nums;
+}
+@utility type-info {
+  @apply text-sm sm:text-base leading-relaxed;
+}
+@utility effect-info {
+  @apply shadow-xl backdrop:backdrop-blur-sm;
+}
 @layer components {
-  .calendar-guide { @apply shape-guide layout-screen-only type-guide tone-neutral-plain; }
-  .guide-summary {
-    @apply shape-guide-toggle type-guide-heading behavior-clickable focus-ring motion-guide effect-guide-glow tone-accent-outline;
+  .info-dialog { @apply shape-guide layout-guide-panel layout-screen-only effect-info type-info tone-surface-page; }
+  .info-content { @apply shape-info-padding layout-stack tone-neutral-plain; }
+  .info-heading { @apply shape-info-padding layout-sticky layout-dialog-title tone-surface-raised; }
+  .dialog-close { @apply shape-icon layout-center behavior-clickable focus-ring type-arrow tone-neutral-soft; }
+  .passport-intro { @apply layout-stack-tight type-centered tone-neutral-plain; }
+  .passport-name { @apply type-attribute tone-accent-plain; }
+  .passport-title { @apply type-cycle tone-neutral-plain; }
+  .passport-row { @apply layout-fact shape-fact tone-neutral-outline; }
+  .passport-value { @apply type-fact tone-neutral-plain; }
+  .guide-intro { @apply type-guide tone-neutral-plain; }
+  .info-trigger {
+    @apply shape-guide-toggle type-guide-button behavior-clickable focus-ring motion-guide effect-guide-glow tone-accent-outline;
   }
-  .guide-chapter { @apply shape-chapter layout-stack-tight tone-neutral-outline; }
+  .guide-chapter { @apply shape-fact tone-neutral-outline; }
+  .chapter-summary { @apply type-guide-heading behavior-clickable focus-ring tone-accent-plain; }
+  .chapter-body { @apply shape-chapter layout-stack-tight tone-neutral-outline; }
   .guide-heading { @apply type-guide-heading tone-neutral-plain; }
   .guide-example { @apply pattern-card tone-surface-raised; }
-  .guide-formulas { @apply shape-chapter tone-neutral-plain; }
   .guide-code { @apply shape-formula type-formula tone-surface-raised; }
   .repository-link { @apply pattern-chip tone-accent-soft; }
-  .hero-section { @apply pattern-card type-centered tone-surface-raised; }
+  .hero-section { @apply layout-hero type-centered tone-neutral-plain; }
   .hero-title { @apply type-display tone-neutral-plain; }
-  .hero-lead { @apply type-lead tone-neutral-subtle; }
+  .hero-lead { @apply type-date tone-neutral-subtle; }
   .calendar-year { @apply layout-stack tone-neutral-plain; }
   .year-dock { @apply layout-year-dock layout-stack-tight shape-year-dock tone-surface-page; }
   .year-controls {

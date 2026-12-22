@@ -25,8 +25,33 @@ export interface IDictionary {
         /** Lead paragraph. */
         readonly lead: string;
     };
+    /** Selected year summary. */
+    readonly passport: {
+        /** Dialog title. */
+        readonly title: string;
+        /** Attribute of the pattern. */
+        readonly measure: string;
+        /** Year length. */
+        readonly duration: string;
+        /** First day. */
+        readonly start: string;
+        /** Last day. */
+        readonly end: string;
+        /** Short month count. */
+        readonly shortCount: string;
+        /** Long month count. */
+        readonly longCount: string;
+        /** First day of the Sefirot. */
+        readonly firstClosing: string;
+        /** Last day of the Sefirot. */
+        readonly lastClosing: string;
+        /** Start of the following year. */
+        readonly next: string;
+    };
     /** Calendar history and worked example. */
     readonly guide: {
+        /** Introductory paragraph. */
+        readonly introduction: string;
         /** Main disclosure label. */
         readonly title: string;
         /** Headings and paragraphs in reading order. */

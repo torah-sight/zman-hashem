@@ -109,7 +109,7 @@
   @apply px-5 py-3 sm:px-8 border-b;
 }
 @utility shape-main {
-  @apply mx-auto w-full max-w-7xl px-2 py-6 sm:px-6 sm:py-10 print:p-0;
+  @apply mx-auto w-full max-w-7xl px-2 py-3 sm:px-6 sm:py-5 print:p-0;
 }
 @utility shape-footer {
   @apply px-5 py-6 sm:px-8 border-t;
@@ -190,7 +190,7 @@
   @apply flex flex-col gap-2;
 }
 @utility layout-sections {
-  @apply flex flex-col gap-5 sm:gap-7;
+  @apply flex flex-col gap-3 sm:gap-4;
 }
 @utility layout-center {
   @apply inline-flex items-center justify-center gap-2;

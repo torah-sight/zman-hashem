@@ -16,17 +16,33 @@ export const en: IDictionary = {
         title: 'Calendar of the Merciful One',
         lead: '13 months of Mercy and 10 days of the Sefirot',
     },
+    passport: {
+        title: 'Year passport',
+        measure: 'Measure of the year',
+        duration: 'Length',
+        start: 'Start of the year',
+        end: 'End of the year',
+        shortCount: '27-day months',
+        longCount: '28-day months',
+        firstClosing: 'First closing day · Keter',
+        lastClosing: 'Last closing day · Malkhut',
+        next: 'Next year starts',
+    },
     guide: {
+        introduction: 'The Calendar of the Merciful One honors the thirteen attributes of divine mercy. '
+            + 'Each month invites us to reflect on one of them and how to express it in our '
+            + 'relationships. The Sun and Moon provide the reference, but arithmetic rules set '
+            + 'the dates. Across the 10,000 years checked, each date is within one day of its '
+            + 'astronomical reference.',
         title: 'How the calendar works',
         chapters: [
             [
-                'How to read the calendar',
-                'Choose 2026. Capricorn runs from 21 December 2025 through 20 December 2026. The '
-                    + 'number is the ending year. Capricorn is the sign the Moon occupied at the December '
-                    + 'solstice that defines the cycle. It names the whole year, not a month.',
-                'The large number in each cell is the day of the calendar month. The small date above '
-                    + 'it is Gregorian. Read weeks from right to left: 1 is Sunday and ש is Shabbat. The 13 '
-                    + 'months honor the attributes of Mercy. Ten days of the Sefirot follow, outside the '
+                'The structure of a year',
+                'The year begins in December, near the solstice. It takes its name from the zodiac '
+                    + 'sign occupied by the Moon at the solstice. Its number is the Gregorian year in which '
+                    + 'it ends.',
+                'Each of the 13 months honors one of the 13 attributes of divine mercy. The year '
+                    + 'closes with 10 days dedicated to the ten Sefirot. These days fall outside the '
                     + 'months.',
             ],
             [
@@ -42,9 +58,10 @@ export const en: IDictionary = {
                 'A lunar return happens at one instant, but a calendar needs a date. If midnight has '
                     + 'passed in one city but not in another, they give the same event different dates. We '
                     + 'saw this when comparing Moscow and Jerusalem.',
-                'We chose one meridian for the world: 35.2354° east, near the Temple Mount in '
-                    + 'Jerusalem. In the reference calculation each day begins at solar midnight there. The '
-                    + 'meridian is a convention, not a claim about the Temple’s exact location.',
+                'To give everyone the same dates we chose the meridian of the Temple Mount in '
+                    + 'Jerusalem, 35.2354° east. In the reference calculation each day begins when the Sun '
+                    + 'reaches the lowest point of its daily path there. This is solar midnight, which need '
+                    + 'not coincide with midnight on a local clock.',
             ],
             [
                 'From celestial events to a rule',
@@ -52,10 +69,11 @@ export const en: IDictionary = {
                     + 'found 94 combinations of month lengths and closing periods of 9, 10 or 11 days. Long '
                     + 'formulas reproduced them, and a compressed table stored them. Neither made it easy '
                     + 'to explain why one month was longer than another.',
-                'We allowed each date to shift by at most one day and reserved exactly ten days for '
-                    + 'the Sefirot. If the Moon returned on 14 February, the next month could start on the '
-                    + '13th, 14th or 15th. A shift in the year start cannot add a second day of error. No '
-                    + 'change of sign was allowed.',
+                'We allowed a difference of at most one day and set aside exactly ten days for the '
+                    + 'Sefirot. If the Moon returned on 14 February, the next month could start on the '
+                    + '13th, 14th or 15th. The sign still comes from the instant of the solstice. If the '
+                    + 'Moon was in Capricorn then, the year remains Capricorn even if its starting date '
+                    + 'shifts by a day.',
             ],
             [
                 'How long are the year and its months?',
@@ -69,20 +87,22 @@ export const en: IDictionary = {
             ],
             [
                 'How the 7/22 rule works',
-                'Divide a day into 22 parts. The fractional remainder of the solar calculation gives '
-                    + 'the starting balance. Month one has 27 days in a common year and 28 in a leap year. '
-                    + 'For months two through twelve, count seven parts for every elapsed month, including '
-                    + 'the first. Every full 22 parts gives an extra day.',
-                'Capricorn 2026 starts with 16 parts. After three months we have 16 + 3 × 7 = 37 '
-                    + 'parts, one day and 15 parts. After four months we have 44 parts, exactly two days. '
-                    + 'The new extra day makes month four long. Month thirteen ends ten days before the new '
-                    + 'year.',
+                'Why 7 and 22? A lunar circuit takes about 27 days plus a third. We approximate that '
+                    + 'fraction with 7 parts out of 22. The first month lasts 27 days in a common year and '
+                    + '28 in a leap year. For months two through twelve, add 7 parts to the initial balance '
+                    + 'for every elapsed month, including the first.',
+                'For Capricorn 2026 the solar formula gives 492.7273405. Take the fraction: 0.7273405 '
+                    + '× 22 = 16.001491. Round down to 16 parts. After three months there are 16 + 3 × 7 = '
+                    + '37 parts, one full day and 15 parts. After four months there are 44 parts, exactly '
+                    + 'two days. Month four therefore gets a 28th day. The final ten days fall outside '
+                    + 'month thirteen.',
             ],
             [
                 'Checking the dates and names',
-                'The zodiac has twelve sectors of 30° each. To find the sign at the solstice, we '
-                    + 'replaced the full calculation of lunar motion with three angles and five '
-                    + 'corrections. They select the sector, not the precise longitude within it.',
+                'To name the year we only need to know which of the twelve sectors of the zodiac '
+                    + 'contains the Moon at the solstice. Capricorn, for example, spans 270° to just below '
+                    + '300°. See “Show formulas” below for the calculation from the year alone. It '
+                    + 'determines the sign, not the precise position within it.',
                 'We checked every ending year from −3759 through 6240, including year zero. All '
                     + '10,000 signs and 110,998 of 130,000 month boundaries matched. The other boundaries '
                     + 'differed by one day. Every date in Capricorn 2026 matched exactly.',

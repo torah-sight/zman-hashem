@@ -121,7 +121,6 @@ export class YearPatterns extends ScopedAntiHookComponent {
 
         return (
             <section className="year-patterns">
-                <h3 className="guide-heading">{guide.patterns}</h3>
                 <p>{guide.legend}</p>
                 <p className="matrix-key">○ — 27 {labels.days}　 ● — 28 {labels.days}</p>
                 {matrix(selected, dictionary)}

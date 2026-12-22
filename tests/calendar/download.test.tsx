@@ -41,7 +41,8 @@ it('скачивает показанный год без формы и осво
     URL.revokeObjectURL = rs.fn();
 
     try {
-        root.querySelector<HTMLDetailsElement>('.calendar-guide')!.open = true;
+        root.querySelector<HTMLDialogElement>('#calendar-guide')!.open = true;
+        root.querySelector<HTMLDialogElement>('#year-passport')!.open = true;
         field.value = '1987';
         expect(button.textContent).toBe('Скачать PNG');
         await page.act(() => button.click());
@@ -55,6 +56,7 @@ it('скачивает показанный год без формы и осво
         expect(painted).not.toContain('←');
         expect(painted).not.toContain('→');
         expect(painted).not.toContain('Как устроен календарь');
+        expect(painted).not.toContain('Паспорт года');
         expect(painted).not.toContain('Печать');
         expect(painted).not.toContain('Скачать PNG');
         expect(document.querySelectorAll('main')).toHaveLength(1);

@@ -1,14 +1,23 @@
+@utility layout-tools {
+  @apply grid grid-cols-3 items-stretch justify-center gap-1 sm:gap-2 xl:grid-cols-[1fr_auto_auto_auto];
+}
 @utility layout-date-tools {
-  @apply flex flex-col items-center gap-3;
+  @apply contents;
+}
+@utility layout-today {
+  @apply col-span-full xl:col-span-1 flex flex-wrap justify-center items-center gap-x-3 gap-y-1;
+}
+@utility shape-converter {
+  @apply rounded-full px-2 sm:px-4 py-2;
 }
 @utility shape-today {
-  @apply w-full max-w-2xl rounded-2xl border p-4;
+  @apply w-full rounded-xl px-2 py-2;
 }
 @utility type-today {
-  @apply text-sm sm:text-base text-center tabular-nums;
+  @apply text-xs sm:text-sm text-center tabular-nums;
 }
-@utility shape-progress {
-  @apply h-1 w-48 mx-auto;
+@utility type-today-name {
+  @apply text-sm font-semibold;
 }
 @utility shape-dialog {
   @apply m-auto w-[94vw] max-w-xl max-h-[90dvh] rounded-3xl border p-4 sm:p-6;
@@ -35,11 +44,13 @@
   @apply w-full;
 }
 @layer components {
+  .calendar-tools { @apply layout-tools layout-screen-only tone-neutral-plain; }
   .date-tools { @apply layout-date-tools layout-screen-only tone-neutral-plain; }
-  .today-card { @apply shape-today layout-stack-tight type-today behavior-clickable focus-ring tone-accent-outline; }
-  .today-name { @apply type-guide-heading tone-neutral-plain; }
-  .day-progress { @apply shape-progress tone-neutral-plain; }
-  .date-action { @apply pattern-toggle layout-date-label tone-accent-soft; }
+  .today-card { @apply shape-today layout-today type-today behavior-clickable focus-ring tone-surface-raised; }
+  .today-name { @apply type-today-name tone-neutral-plain; }
+  .today-label { @apply type-today-name tone-accent-plain; }
+  .converter-toggle { @apply shape-converter type-guide-button behavior-clickable focus-ring tone-accent-soft; }
+  .date-action { @apply pattern-toggle tone-accent-soft; }
   .date-directions { @apply layout-center shape-directions tone-neutral-plain; }
   .date-arrow { @apply shape-icon type-arrow layout-center focus-ring behavior-clickable tone-accent-solid; }
   .date-dialog { @apply shape-dialog effect-raised layout-screen-only tone-surface-raised; }

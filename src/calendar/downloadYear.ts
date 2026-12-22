@@ -99,7 +99,7 @@ function paintBox(context: CanvasRenderingContext2D, element: Element, origin: D
  */
 function poster(main: HTMLElement): HTMLCanvasElement {
     const copy = main.cloneNode(true) as HTMLElement;
-    for (const control of copy.querySelectorAll('form, button, .calendar-guide, .date-tools')) control.remove();
+    for (const control of copy.querySelectorAll('form, button, .calendar-tools')) control.remove();
     copy.setAttribute('aria-hidden', 'true');
     copy.inert = true;
     copy.style.cssText = posterStyle;

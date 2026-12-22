@@ -25,7 +25,7 @@ it('converts either form and follows the current day independently of the select
     try {
         const scroll = rs.spyOn(window, 'scrollBy').mockImplementation(() => {});
         rs.spyOn(window, 'requestAnimationFrame').mockImplementation(callback => { callback(0); return 1; });
-        await page.act(() => root.querySelector<HTMLButtonElement>('.date-tools > .date-action')!.click());
+        await page.act(() => root.querySelector<HTMLButtonElement>('.converter-toggle')!.click());
         expect(show).toHaveBeenCalledOnce();
         await submit('civil', 2026, 12, 11);
         expect(answer()).toContain('Кетер');

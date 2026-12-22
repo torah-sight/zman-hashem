@@ -104,12 +104,12 @@ export class DateTools extends ScopedAntiHookComponent {
         return (
             <section className="date-tools" ref={this.tools} hidden={today === null}>
                 <button className="today-card" type="button" onClick={this.jump} title={dates.jump}>
-                    <span>{dates.today} · {info.civil}</span>
-                    <strong className="today-name">{info.attribute?.[0]} {info.name}</strong>
+                    <span className="today-label">{dates.today}</span>
+                    <span>{info.civil}</span>
+                    <strong className="today-name"><bdi lang="he">{info.attribute?.[0]}</bdi> {info.name}</strong>
                     <span>{info.position}</span>
-                    <progress className="day-progress" value={info.cycle.day} max={info.cycle.length} />
                 </button>
-                <button className="date-action" type="button" onClick={this.open}>{dates.converter}</button>
+                <button className="converter-toggle" type="button" onClick={this.open}>{dates.converter}</button>
                 <DateConverter openDay={this.openDay} />
             </section>
         );

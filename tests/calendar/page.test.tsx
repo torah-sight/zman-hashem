@@ -10,7 +10,7 @@ it('все языки содержат полный статический сн�
         const root = document.createElement('div');
         root.innerHTML = page.html;
         expect(root.querySelectorAll('[data-month]')).toHaveLength(13);
-        expect(root.querySelectorAll('.guide-chapter')).toHaveLength(7);
+        expect(root.querySelectorAll('#calendar-guide .guide-chapter')).toHaveLength(9);
         expect(root.querySelectorAll('.year-matrix .year-pattern-row')).toHaveLength(13);
         expect(root.querySelectorAll('.year-matrix td')).toHaveLength(169);
         expect(root.querySelector('.year-matrix [aria-current] th')?.textContent).toBe('10');
@@ -48,8 +48,8 @@ it('переключает годы и язык без потери выбора
     const print = rs.spyOn(window, 'print').mockImplementation(() => {});
 
     try {
-        const guide = root.querySelector<HTMLDetailsElement>('.calendar-guide')!;
-        guide.open = true;
+        const guide = root.querySelector<HTMLDialogElement>('#calendar-guide')!;
+        const passport = root.querySelector<HTMLDialogElement>('#year-passport')!;
         const active = input().valueAsNumber;
         expect(root.querySelectorAll('[aria-current="date"]')).toHaveLength(1);
         input().value = '2026';
@@ -65,6 +65,8 @@ it('переключает годы и язык без потери выбора
         expect(rows[2]!.textContent).toContain('366');
         expect(root.querySelector('.year-matrix [aria-current] th')?.textContent).toBe('13');
         expect(guide.querySelector('.guide-example')?.textContent).toContain('Телец · 2027');
+        expect(passport.textContent).toContain('366 дней');
+        expect(passport.textContent).toContain('1, 4, 7, 10, 13');
         expect(buttons()[1]!.textContent).toBe(`Текущий год – ${active}`);
         expect(arrows()[0]!.textContent).toBe('←');
         expect(arrows()[1]!.textContent).toBe('→');
@@ -72,7 +74,7 @@ it('переключает годы и язык без потери выбора
         await page.act(() => root.querySelector<HTMLAnchorElement>('a[hreflang="he"]')!.click());
         expect(input().valueAsNumber).toBe(2026);
         expect(root.querySelector('.cycle-title')?.textContent).toContain('גדי');
-        expect(guide.open).toBe(true);
+        expect(passport.textContent).toContain('גדי · 2026');
         expect(guide.querySelector('.guide-example')?.textContent).toContain('גדי · 2026');
         await page.act(() => buttons()[1]!.click());
         expect(input().valueAsNumber).toBe(active);
@@ -93,4 +95,37 @@ it('classifies all 10,000 years by the long months in the guide', () => {
     }
 
     expect(counts).toEqual([455, 453, 455, 451, 1821, 457, 452, 456, 2267, 306, 152, 453, 1822]);
+});
+
+it('opens the passport and guide independently with the selected year', async () => {
+    resetDocument('/ru/');
+    const page = await mountPage('ru');
+    const root = page.container;
+    const passport = root.querySelector<HTMLDialogElement>('#year-passport')!;
+    const guide = root.querySelector<HTMLDialogElement>('#calendar-guide')!;
+
+    try {
+        for (const dialog of [passport, guide]) {
+            dialog.showModal = () => { dialog.open = true; };
+            dialog.close = () => { dialog.open = false; };
+        }
+        root.querySelector<HTMLInputElement>('#cycle-year')!.value = '2026';
+        await page.act(() => root.querySelector<HTMLButtonElement>('#choose-cycle button')!.click());
+        root.querySelector<HTMLButtonElement>('[aria-controls="year-passport"]')!.click();
+        expect(passport.open).toBe(true);
+        expect(guide.open).toBe(false);
+        expect(passport.textContent).toContain('Козерог · 2026');
+        expect(passport.textContent).toContain('Для тысяч поколений');
+        expect(passport.textContent).toContain('11.12.2026');
+        expect(passport.textContent).toContain('21.12.2026');
+        passport.querySelector<HTMLElement>('dl')!.click();
+        expect(passport.open).toBe(true);
+        passport.click();
+        expect(passport.open).toBe(false);
+        root.querySelector<HTMLButtonElement>('[aria-controls="calendar-guide"]')!.click();
+        expect(guide.open).toBe(true);
+        expect(guide.querySelectorAll('details')).toHaveLength(9);
+    } finally {
+        await page.unmount();
+    }
 });
