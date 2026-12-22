@@ -8,17 +8,19 @@
 
 Язык переключается на месте, через History API, без перезагрузки страницы. Все адреса относительные, поэтому одна и та же сборка работает в корне домена, под `/<repo>/` и прямо с диска.
 
-Год окончания: −3759…6240. [Календарь](docs/RULE-7-22.md) · [Зодиак](docs/ZODIAC.md)
+Год окончания: −3759…6240. [Календарь](docs/RULE-7-22.ru.md) · [Зодиак](docs/ZODIAC.ru.md)
 
 Указывайте год окончания: `calendar(2026)` открывает Козерога с 21 декабря 2025 года. Статический HTML содержит весь этот цикл. При включённом JavaScript браузер выбирает текущий цикл по UTC. Допуск дат относительно астрономического эталона — одни сутки. Это не еврейский календарь.
 
-[`@torah-sight/zman-hashem`](libraries/typescript/README.md) · [Carb Starter](https://github.com/PHPCraftdream/carb-starter/tree/d803b2b1c22dd82879fd7b34dd130f60c1abace6)
+[`@torah-sight/zman-hashem`](libraries/typescript/README.ru.md) · [Carb Starter](https://github.com/PHPCraftdream/carb-starter/tree/d803b2b1c22dd82879fd7b34dd130f60c1abace6)
 
 ```sh
 pnpm install --frozen-lockfile
 pnpm build
 pnpm verify
 ```
+
+Код: MIT или Apache-2.0 на выбор. Материалы календаря: CC BY 4.0. [Условия](LICENSE.ru.md)
 
 ## Стек
 

@@ -1,6 +1,7 @@
 {
   "name": "@torah-sight/zman-hashem",
   "private": true,
+  "license": "(MIT OR Apache-2.0)",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/torah-sight/zman-hashem.git",

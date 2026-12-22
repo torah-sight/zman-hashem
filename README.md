@@ -20,6 +20,8 @@ pnpm build
 pnpm verify
 ```
 
+Code: MIT or Apache-2.0, at your option. Calendar materials: CC BY 4.0. [Licensing](LICENSE.md)
+
 ## Stack
 
 - React 19 and TypeScript.

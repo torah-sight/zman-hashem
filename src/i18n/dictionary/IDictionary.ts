@@ -53,6 +53,12 @@ export interface IDictionary {
         /** Names of the Sefirot. */
         readonly sefirot: readonly string[];
     };
+    /** Software license label. */
+    readonly software: string;
+
+    /** Calendar content license label. */
+    readonly materials: string;
+
     /** Footer note. */
     readonly footer: string;
 }

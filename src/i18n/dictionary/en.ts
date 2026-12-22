@@ -68,5 +68,7 @@ export const en: IDictionary = {
             'Malkhut',
         ],
     },
+    software: 'Code',
+    materials: 'Calendar materials',
     footer: 'An independent calendar. Use the Jewish calendar for religious observances.',
 };

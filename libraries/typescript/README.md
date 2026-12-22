@@ -1,6 +1,6 @@
 # @torah-sight/zman-hashem
 
-Самостоятельный пакет TypeScript без зависимостей от React, DOM, эфемерид и сети. В монорепозитории подключается как `workspace:*`. Исходники исполняются Node.js 24 без предварительной компиляции.
+Standalone TypeScript package. No React, DOM, network or ephemeris dependency. Use `workspace:*` in the monorepo. Node.js 24 runs the sources directly.
 
 ```ts
 import {calendar, currentYear, RULE} from '@torah-sight/zman-hashem';
@@ -10,16 +10,20 @@ const active = calendar(currentYear(new Date()));
 const firstDay = new Date(year.start * RULE.dayMs);
 ```
 
-`calendar(endYear)` принимает **год окончания**, от −3759 до 6240 включительно. Это отличается от старого API AstroPort, где аргументом служил год начала. Передача дроби или значения за границей диапазона вызывает `RangeError`. Используется астрономическая нумерация с годом 0.
+`calendar(endYear)` takes the **ending year**, −3759…6240. Unlike the old AstroPort API it does not take the starting year. Fractions and out-of-range values throw `RangeError`. Year zero exists.
 
-`start`, `tailStart`, `next` — целые сутки от 01.01.1970. `next` не принадлежит циклу. `months` содержит 13 записей `{month, start, length}`, нумерация с 1. Десять дней сфирот занимают интервал `[tailStart, next)`. `sign` — индекс от Овна (0) до Рыб (11). Для Козерога 2026 он равен 9. `currentYear(date)` выбирает цикл по суткам UTC и ограничивает результат доступным диапазоном.
+`start`, `tailStart`, `next` count days since 1970-01-01. `months` has 13 entries `{month, start, length}`, numbered from 1. The ten days of the Sefirot span `[tailStart, next)`. `sign` runs from Aries (0) to Pisces (11); Capricorn 2026 is 9. `currentYear(date)` uses UTC and clamps to the supported interval.
 
-[Даты и правило 7/22](../../docs/RULE-7-22.md) · [Арифметический зодиак](../../docs/ZODIAC.md)
+[Dates and 7/22](../../docs/RULE-7-22.md) · [Zodiac](../../docs/ZODIAC.md)
 
-## Сверка
+## Verification
 
-Из корня проекта: `pnpm --dir libraries/typescript test` или `pnpm --dir libraries/typescript run test:coverage`. Тестовый эталон не входит в календарное вычисление.
+At the project root run `pnpm --dir libraries/typescript test` or `pnpm --dir libraries/typescript run test:coverage`. The fixture is not used at runtime.
 
-`tests/reference.txt` получен из выгрузок `collectBoundaries.php` AstroPort по эфемеридам DE441 с сеткой 35,2354° в. д. Каждая строка: год окончания, первые сутки, битовая маска 28-дневных месяцев (младший бит — первый месяц), индекс знака по фактической долготе Луны. Последняя строка содержит только метку следующего цикла и замыкающие сутки. Формулы сайта не использовались для создания эталона.
+`tests/reference.txt` comes from AstroPort `collectBoundaries.php`, DE441, 35.2354° E. Columns: ending year, first day, long-month bitmask (low bit first), sign index from lunar longitude. The final row has only the next year and day.
 
-Проверяются 10 000 знаков без допуска, 130 000 абсолютных границ с допуском не более суток, длины месяцев, лет и хвоста, непрерывность и точное совпадение Козерога 2026. Совпадение на этом диапазоне не гарантирует точность за его пределами.
+Check all 10,000 signs exactly, 130,000 boundaries within one day, lengths, continuity and the exact Capricorn 2026 cycle. No guarantee beyond the sample.
+
+## Licensing
+
+[Software](LICENSE): MIT or Apache-2.0. Protected calendar descriptions and dataset rights: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Independent implementations are free. [Details](../../LICENSE.md).

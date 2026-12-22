@@ -8,17 +8,19 @@
 
 השפה מתחלפת במקום, דרך History API, בלי לטעון את הדף מחדש. כל הכתובות יחסיות, ולכן אותה בנייה עובדת בשורש דומיין, תחת `/<repo>/` וישירות מהדיסק.
 
-שנת סיום: ‎−3759…6240. [לוח](docs/RULE-7-22.md) · [מזלות](docs/ZODIAC.md)
+שנת סיום: ‎−3759…6240. [לוח](docs/RULE-7-22.he.md) · [מזלות](docs/ZODIAC.he.md)
 
 בוחרים את שנת הסיום: `calendar(2026)` מציג את שנת גדי שהחלה ב־21 בדצמבר 2025. קובץ ה־HTML כולל את כל המחזור. הדפדפן בוחר את המחזור הנוכחי לפי UTC כש־JavaScript פעיל. תיתכן סטייה של יום אחד מהתאריך האסטרונומי. זה אינו הלוח העברי.
 
-[`@torah-sight/zman-hashem`](libraries/typescript/README.md) · [Carb Starter](https://github.com/PHPCraftdream/carb-starter/tree/d803b2b1c22dd82879fd7b34dd130f60c1abace6)
+[`@torah-sight/zman-hashem`](libraries/typescript/README.he.md) · [Carb Starter](https://github.com/PHPCraftdream/carb-starter/tree/d803b2b1c22dd82879fd7b34dd130f60c1abace6)
 
 ```sh
 pnpm install --frozen-lockfile
 pnpm build
 pnpm verify
 ```
+
+קוד: MIT או Apache-2.0 לבחירתכם. חומרי הלוח: CC BY 4.0. [רישיונות](LICENSE.he.md)
 
 ## טכנולוגיות
 

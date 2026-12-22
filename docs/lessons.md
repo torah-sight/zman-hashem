@@ -38,7 +38,7 @@ Each one is checked against a real browser or a real tool, not remembered from e
 - **`pnpm docs` is a pnpm command**, not your script: it opens the documentation of a package. Run
   `pnpm run docs`.
 - **polydoc and the last unit.** The last unit of `root-docs/README/manifest.js` must end with exactly one
-  newline in every language, so its chunks have no blank line before the next `>>>>> lang=` marker.
+  newline in every language, so its chunks have no blank line before the next language marker.
 - **A comment cannot contain `*/`.** Writing the jsdom pragma `/** @rstest-environment jsdom */` inside a
   doc comment ends the comment; escape it as `*\/`.
 

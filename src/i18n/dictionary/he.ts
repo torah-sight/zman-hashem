@@ -68,5 +68,7 @@ export const he: IDictionary = {
             'מלכות',
         ],
     },
+    software: 'קוד',
+    materials: 'חומרי הלוח',
     footer: 'לוח עצמאי שאינו מחליף את הלוח העברי לקביעת מועדי ישראל.',
 };

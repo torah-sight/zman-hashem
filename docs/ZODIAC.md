@@ -1,14 +1,14 @@
-# Имя года: арифметическая формула без тригонометрии
+# Year name without trigonometry
 
-Год называется по знаку Луны **в момент декабрьского солнцестояния**. Сдвиг календарной даты на сутки по [правилу 7/22](RULE-7-22.md) не меняет имя. В формулу входит только год начала цикла. Для Козерога 2026 на странице это `startYear = 2025`.
+The name uses the Moon sign at the December solstice, not the rounded [calendar date](RULE-7-22.md). For Capricorn 2026 use `startYear = 2025`.
 
-На всех 10 000 годах начала от −3760 до 6239 включительно формула дала тот же знак, что и AstroPort. Для расчёта одного года не нужны другие годы, таблица знаков или эфемериды. Эфемериды использовались для подбора и проверки на том же диапазоне. Это не независимый прогноз и не гарантия за его пределами.
+All 10,000 names for −3760…6239 match AstroPort. No table or previous year is needed. Fitting and checking used the same sample; this is not a prediction beyond it.
 
-Формула сайта — [zodiacIndex.ts](../libraries/typescript/src/zodiacIndex.ts). Исходный инструмент сравнения находится в репозитории AstroPort.
+Site implementation: [zodiacIndex.ts](../libraries/typescript/src/zodiacIndex.ts). Comparison tool: AstroPort.
 
-## 1. Номер года и единицы
+## 1. Year and units
 
-Нумерация астрономическая: между −1 и 1 есть год 0. `floor` округляет вниз, `abs` возвращает абсолютную величину. Все углы выражены в градусах. Десятичный разделитель в формулах — точка.
+Astronomical numbering includes year zero. `floor` rounds down, `abs` gives magnitude. Angles are in degrees.
 
 ```text
 firstYear = -3760
@@ -23,19 +23,19 @@ signCount = 12
 sectorDegrees = fullTurnDegrees / signCount
 ```
 
-`halfSpanYears = 5000` и `centerYear = 1240` задают масштаб и начало координат для полиномов. При расширении диапазона их нельзя менять без нового подбора коэффициентов.
+Keep `halfSpanYears = 5000` and `centerYear = 1240` fixed unless refitting all coefficients.
 
-## 2. Три угла
+## 2. Three angles
 
-Это фазы классификатора, а не точные орбитальные элементы. Веса подобраны совместно. В таблице строка обозначает фазу, столбец — степень нормализованного года. Число в ячейке — коэффициент в градусах. Прочерк означает отсутствие члена.
+Each row is a fitted classifier phase in degrees, not an orbital element. Columns follow increasing powers. A dash means no term.
 
-| Фаза | Начальный угол | Линейный | Квадратичный | Кубический | Четвёртый | Пятый |
+| Phase | Initial | Linear | Quadratic | Cubic | Fourth | Fifth |
 |---|---:|---:|---:|---:|---:|---:|
-| `meanLongitude` — средняя долгота | 253.058 | 662922.69 | −18.328 | −14.745 | 1 | 2 |
-| `moonAnomaly` — аномалия Луны | 95 | 459471.5 | 7 | −15 | — | — |
-| `latitudeArgument` — широтная фаза | 200 | 759608 | — | — | — | — |
+| `meanLongitude` | 253.058 | 662922.69 | −18.328 | −14.745 | 1 | 2 |
+| `moonAnomaly` | 95 | 459471.5 | 7 | −15 | — | — |
+| `latitudeArgument` | 200 | 759608 | — | — | — | — |
 
-В TypeScript это массивы `ARITHMETIC_ANGLES` от свободного члена к старшему. Крупные коэффициенты углов — результаты калибровки, а не скрытые преобразования единиц. Полином удобно считать по схеме Горнера: начиная со старшего коэффициента, умножать промежуточный результат на `normalizedYear` и прибавлять следующий коэффициент справа налево.
+The `ARITHMETIC_ANGLES` arrays start with the constant. For Horner evaluation read from the right, multiply the accumulator by `normalizedYear` and add the next coefficient.
 
 ```text
 yearSquared = normalizedYear * normalizedYear
@@ -53,9 +53,9 @@ moonAnomaly = 95 + 459471.5 * normalizedYear
 latitudeArgument = 200 + 759608 * normalizedYear
 ```
 
-## 3. Одна периодическая волна вместо синуса
+## 3. A periodic wave instead of sine
 
-Для любого угла `degrees` сначала отбрасываем полные обороты, чтобы получить угол от −180° включительно до 180° исключительно. Затем делим его на половину оборота. Полученная `phase` лежит от −1 до 1, не включая 1.
+Remove full turns to center `degrees` in [−180°, 180°). Divide by a half turn to obtain `phase` in [−1, 1).
 
 ```text
 peakPhase = 0.5
@@ -70,17 +70,17 @@ correction = smoothingWeight * (abs(parabola) - 1)
 wave(degrees) = parabola * (1 + correction)
 ```
 
-`peakPhase` — середина положительной полуволны. Её высота до нормировки `peakHeight = 0.25`, поэтому деление на неё равносильно умножению на 4. Вес сглаживания `0.21` подобран вместе с углами и амплитудами. В сокращённой записи `0.79 = 1 - smoothingWeight`; это не ссылка на фазу солнечного счётчика календарных дат.
+The peak at `peakPhase = 0.5` has height 0.25, so normalization multiplies by 4. Smoothing 0.21 was fitted jointly with the angles. Here 0.79 is its complement, unrelated to the solar counter.
 
 ```text
 wave(degrees) = parabola * (0.79 + 0.21 * abs(parabola))
 ```
 
-Контрольные значения: `wave(0) = 0`, `wave(90) = 1`, `wave(180) = 0`, `wave(270) = -1`. Волна повторяется через 360°.
+At 0°, 90°, 180° and 270° the wave equals 0, 1, 0 and −1 respectively. Period: 360°.
 
-## 4. Пять поправок и выбор знака
+## 4. Five corrections and sign selection
 
-Числа перед `wave` — амплитуды в градусах из `ARITHMETIC_WEIGHTS`. Удвоения аргумента задают вторую гармонику. В момент зимнего солнцестояния долгота Солнца равна 270°. Это позволило при подборе выразить две поправки через удвоенную среднюю долготу без отдельного полинома элонгации.
+The weights in `ARITHMETIC_WEIGHTS` are amplitudes in degrees. Doubled arguments give second harmonics. Solar longitude at the solstice is 270°, so no separate elongation polynomial is needed.
 
 ```text
 doubleLongitude = 2 * meanLongitude
@@ -100,9 +100,9 @@ sectorPosition = score - fullTurns * fullTurnDegrees
 zodiacIndex = floor(sectorPosition / sectorDegrees)
 ```
 
-Индексы от 0 до 11: Овен, Телец, Близнецы, Рак, Лев, Дева, Весы, Скорпион, Стрелец, Козерог, Водолей, Рыбы. Границы секторов включаются слева: 270° — Козерог, 300° — уже Водолей. Не округляйте промежуточные значения и не заменяйте `floor` отбрасыванием дроби для отрицательных лет.
+Indices 0–11: Aries, Taurus, Gemini, Cancer, Leo, Virgo, Libra, Scorpio, Sagittarius, Capricorn, Aquarius, Pisces. Include the left endpoint. Never round intermediate values or truncate negative years toward zero.
 
-## 5. Пример: Козерог 2026
+## 5. Example: Capricorn 2026
 
 ```text
 startYear = 2025
@@ -115,29 +115,31 @@ zodiacIndex = 9
 moonSign = Capricorn
 ```
 
-Эталонная долгота Луны — около 287.295354°. Оба числа лежат в секторе Козерога. **Точно совпадает знак, не долгота.** Нельзя подставлять `sectorPosition` в расчёт карты, лунных возвращений или времени события.
+The reference is 287.295354°. Only the sign matches exactly. Do not use `sectorPosition` as an ephemeris or for event timing.
 
-## 6. Проверка и цена упрощения
+## 6. Validation and trade-offs
 
-| Модель | Коэффициенты фаз | Веса | Сглаживание | Ошибки знака | Минимальный запас до границы |
+| Model | Phase coefficients | Weights | Smoothing | Errors | Minimum margin |
 |---|---:|---:|---:|---:|---:|
-| 12 тригонометрических членов | 25 | 12 | — | 0 | 0.012677614° |
-| 5 синусов | 14 | 5 | — | 0 | 0.000711404° |
-| 5 арифметических волн | 12 | 5 | 1 | 0 | 0.000367786° |
+| 12 trigonometric terms | 25 | 12 | — | 0 | 0.012677614° |
+| 5 sines | 14 | 5 | — | 0 | 0.000711404° |
+| 5 arithmetic waves | 12 | 5 | 1 | 0 | 0.000367786° |
 
-В последней модели 18 числовых параметров: 12 + 5 + 1. Начало и масштаб диапазона, полный оборот и геометрическая нормировка волны в этот счёт не входят. Это самый короткий из найденных вариантов, не доказанный минимум.
+18 parameters: 12 + 5 + 1, excluding normalization and geometry. This is not a proof of minimality.
 
-Минимальный запас арифметической модели — около 1.32 угловой секунды в году −43. Это расстояние **вычисленного значения** до края его сектора, а не ошибка астрономического измерения. При переносе на другую платформу используйте двойную точность и повторите полную сверку. Подмена синуса волной без замены коэффициентов не эквивалентна этой модели.
+The smallest sector margin is 1.32 arcseconds in year −43. It is not astronomical accuracy. Use double precision, refit weights if changing the wave, and recheck all years.
 
-В эталоне первый знак — Близнецы. Все 9999 переходов составили +4 (5805 раз) или +5 (4194 раза) по модулю 12. Можно сохранить их в 1250 байтах и задать первый знак отдельно. Инструмент дополнительно проверяет обратное декодирование. Самой формуле этот ряд не нужен.
+From Gemini, 5805 steps of +4 and 4194 of +5 modulo 12 fit in 1250 bytes plus the first sign. Decoding is checked but the formula needs no table.
 
-### Как воспроизвести из корня отдельного репозитория AstroPort
+### Reproduce in the separate AstroPort repository
 
-Нужны PHP с зависимостями движка, сплайны `blended` с покрытием всех дат и Node.js с поддержкой запуска TypeScript. Сначала получите эталон в отсутствующий файл. Если он уже есть, достаточно второй команды.
+Use PHP with engine dependencies, full blended splines and Node.js with TypeScript support. Skip the export if the CSV exists.
 
 ```sh
 (set -C; php dev/calendar/collectBoundaries.php -3760 6239 --zodiac > dump_data/calendar/zodiac-10000.csv)
 node calendar13/test/tools/checkZodiac.ts
 ```
 
-CSV содержит `year,moon_deg,moon_sign`. Для каждой строки проверяются порядок лет, соответствие знака исходной долготе и совпадение всех трёх формул. При первом расхождении инструмент завершает работу с ошибкой. Нужны именно 10 000 строк данных без дополнительного замыкающего года.
+CSV: `year,moon_deg,moon_sign`. The tool checks year order, longitude sector and all three models. It stops at the first mismatch. Supply 10,000 rows without a closing year.
+
+© 2026 Zman HaShem contributors · [CC BY 4.0](../LICENSE.md).
