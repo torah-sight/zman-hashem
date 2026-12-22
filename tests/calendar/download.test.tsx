@@ -48,6 +48,8 @@ it('скачивает показанный год без формы и осво
         expect(path).toHaveBeenCalledWith(root.querySelector('.cycle-title .zodiac-icon path')!.getAttribute('d'));
         expect(save).toHaveBeenCalledWith(`zman-hashem-${year}-ru.png`);
         const painted = text.mock.calls.map(call => call[0]);
+        expect(painted.filter(value => value === root.querySelector('.year-name')?.textContent).length)
+            .toBeGreaterThanOrEqual(2);
         expect(painted).toContain('И очищающий');
         expect(painted).toContain('Малхут');
         expect(painted).not.toContain('←');

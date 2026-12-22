@@ -1,6 +1,8 @@
 import {calendar, RULE} from '@torah-sight/zman-hashem';
 import {ScopedAntiHookComponent} from '@react-carburetor/core';
 import type {JSX} from 'react';
+import {ATTRIBUTES} from '@/calendar/ATTRIBUTES';
+import {yearType} from '@/calendar/yearType';
 import {dateLabel} from '@/calendar/dateLabel';
 import {MonthCard} from '@/components/calendar/MonthCard';
 import {YearControls} from '@/components/calendar/YearControls';
@@ -62,12 +64,20 @@ export class CalendarYear extends ScopedAntiHookComponent {
         const labels = DICTIONARIES[locale].calendar;
         const cycle = calendar(endYear);
         const days = cycle.next - cycle.start;
+        const type = yearType(cycle);
+        const [name, reading] = ATTRIBUTES[type - 1]!;
+        const caption = DICTIONARIES[locale].guide.attribute;
 
         return (
             <section className="calendar-year">
                 <div className="year-dock">
                     <YearControls />
                     <YearNavigation />
+                </div>
+                <div className="year-attribute" aria-live="polite">
+                    <p className="year-name" lang="he" dir="rtl">{name}</p>
+                    <p className="mercy-reading" dir="ltr">{reading}</p>
+                    <p>{caption} · {type} · {labels.attributes[type - 1]}</p>
                 </div>
                 <p className="cycle-period">
                     <bdi dir="ltr">{dateLabel(cycle.start)} – {dateLabel(cycle.next - 1)}</bdi> · {days} {labels.days}

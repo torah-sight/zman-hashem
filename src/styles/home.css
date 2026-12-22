@@ -154,6 +154,8 @@
   }
   .zodiac-icon { @apply shape-zodiac layout-zodiac type-zodiac tone-accent-plain; }
   .cycle-title { @apply layout-cycle-title type-cycle tone-neutral-plain; }
+  .year-attribute { @apply layout-stack-tight type-centered tone-neutral-plain; }
+  .year-name { @apply type-attribute tone-accent-plain; }
   .cycle-period { @apply type-date tone-neutral-subtle; }
   .calendar-cards { @apply layout-calendar tone-neutral-plain; }
   .final-month { @apply layout-final shape-final tone-neutral-plain; }

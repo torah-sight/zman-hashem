@@ -31,6 +31,8 @@ it('все языки содержат полный статический сн�
         expect(root.querySelectorAll('.month-heading + .month-week')).toHaveLength(13);
         expect(root.querySelectorAll('.closing-title + .closing-list')).toHaveLength(1);
         expect(root.querySelector('.cycle-title svg[data-sign="9"] path')?.getAttribute('d')).toBeTruthy();
+        expect(root.querySelector('.year-name')?.textContent).toBe('לָאֲלָפִים');
+        expect(root.querySelector('.year-attribute')?.textContent).toContain('LAALAFIM');
         expect(root.querySelector('.cycle-period')?.textContent).toContain('21.12.2025 – 20.12.2026');
         expect(root.querySelector<HTMLElement>('.month-week')?.dir).toBe('rtl');
     }
@@ -57,6 +59,8 @@ it('переключает годы и язык без потери выбора
         expect(input().valueAsNumber).toBe(2027);
         const rows = root.querySelectorAll<HTMLTableRowElement>('.neighbor-table tbody tr');
         expect(Array.from(rows, row => row.cells[0]!.textContent)).toEqual(['2025', '2026', '2027', '2028', '2029']);
+        expect(root.querySelector('.year-name')?.textContent).toBe('וְנַקֵּה');
+        expect(root.querySelector('.year-attribute')?.textContent).toContain('Атрибут года · 13 · И очищающий');
         expect(rows[2]!.textContent).toContain('И очищающий');
         expect(rows[2]!.textContent).toContain('366');
         expect(root.querySelector('.year-matrix [aria-current] th')?.textContent).toBe('13');
