@@ -99,7 +99,7 @@
   @apply px-5 py-3 sm:px-8 border-b;
 }
 @utility shape-main {
-  @apply mx-auto w-full max-w-7xl px-2 py-6 sm:px-6 sm:py-10;
+  @apply mx-auto w-full max-w-7xl px-2 py-6 sm:px-6 sm:py-10 print:p-0;
 }
 @utility shape-footer {
   @apply px-5 py-6 sm:px-8 border-t;
@@ -145,6 +145,9 @@
 }
 @utility layout-sticky {
   @apply sticky top-0 z-30;
+}
+@utility layout-screen-only {
+  @apply print:hidden;
 }
 @utility layout-page {
   @apply flex flex-col;
@@ -225,7 +228,7 @@
     @apply shape-screen layout-page tone-surface-page;
   }
   .site-header {
-    @apply shape-bar layout-header layout-sticky layout-backdrop effect-glass tone-surface-overlay;
+    @apply shape-bar layout-screen-only layout-header layout-sticky layout-backdrop effect-glass tone-surface-overlay;
   }
   .site-brand {
     @apply type-brand layout-start focus-ring tone-neutral-plain;
@@ -259,7 +262,7 @@
     @apply shape-main layout-sections layout-grow tone-neutral-plain;
   }
   .site-footer {
-    @apply shape-footer type-footer tone-surface-page;
+    @apply shape-footer layout-screen-only type-footer tone-surface-page;
   }
   .page-section {
     @apply layout-stack behavior-anchor tone-neutral-plain;

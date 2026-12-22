@@ -36,7 +36,9 @@ function dayCells(props: IMonthProps): JSX.Element[] {
     const offset = new Date(props.start * RULE.dayMs).getUTCDay();
 
     for (const weekday of weekdays) {
-        cells.push(<span key={weekday} className="week-label">{weekday}</span>);
+        const shabbat = weekday === weekdays.at(-1) ? true : undefined;
+
+        cells.push(<span key={weekday} className="week-label" data-shabbat={shabbat}>{weekday}</span>);
     }
 
     for (let empty = 0; empty < offset; empty++) {
@@ -45,10 +47,12 @@ function dayCells(props: IMonthProps): JSX.Element[] {
 
     for (let index = 0; index < props.length; index++) {
         const day = props.start + index;
+        const shabbat = (offset + index + 1) % weekdays.length === 0 ? true : undefined;
         const current = day === props.today ? 'date' : undefined;
 
         cells.push(
-            <span className="month-day" key={day} aria-current={current} title={dateLabel(day)}>
+            <span className="month-day" key={day} data-shabbat={shabbat}
+                aria-current={current} title={dateLabel(day)}>
                 <small className="civil-label" dir="ltr">{dateLabel(day, false)}</small>
                 <strong>{index + 1}</strong>
             </span>,

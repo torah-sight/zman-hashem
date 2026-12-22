@@ -2,19 +2,31 @@
   @apply text-3xl font-bold tracking-tight sm:text-5xl text-center;
 }
 @utility layout-calendar {
-  @apply grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3;
+  @apply grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 print:grid-cols-2;
 }
 @utility layout-week {
   @apply grid grid-cols-7 gap-y-1;
 }
 @utility layout-actions {
-  @apply flex items-center justify-center gap-2 flex-wrap text-sm;
+  @apply flex items-center justify-center gap-2 flex-wrap print:hidden;
 }
 @utility shape-month {
-  @apply border rounded-3xl px-2 sm:px-4 py-5 break-inside-avoid text-center;
+  @apply border rounded-3xl px-2 sm:px-4 py-5 print:p-2;
+}
+@utility layout-unbroken {
+  @apply break-inside-avoid;
+}
+@utility type-centered {
+  @apply text-center;
+}
+@utility layout-day {
+  @apply flex flex-col gap-1 items-center justify-center;
+}
+@utility type-day {
+  @apply tabular-nums;
 }
 @utility shape-day {
-  @apply flex flex-col gap-1 items-center justify-center rounded-lg py-1 tabular-nums;
+  @apply rounded-lg py-1;
 }
 @utility type-date {
   @apply text-sm tabular-nums text-center;
@@ -29,57 +41,59 @@
   @apply text-[0.6rem] sm:text-[0.65rem] tabular-nums;
 }
 @utility shape-range {
-  @apply my-3 text-xs tabular-nums;
+  @apply my-3;
+}
+@utility type-range {
+  @apply text-xs tabular-nums;
 }
 @utility shape-list-row {
-  @apply flex justify-between gap-2 rounded-lg px-3 py-2 tabular-nums text-sm;
+  @apply rounded-lg px-3 py-2;
+}
+@utility layout-list-row {
+  @apply flex justify-between gap-2;
 }
 @utility shape-year {
-  @apply rounded-full border px-3 h-9 w-28 text-center;
+  @apply rounded-full border px-3 h-9 w-28;
 }
 @layer components {
-  .hero-section { @apply pattern-card tone-surface-raised; text-align: center; }
+  .hero-section { @apply pattern-card type-centered tone-surface-raised; }
   .hero-title { @apply type-display tone-neutral-plain; }
   .hero-lead { @apply type-lead tone-neutral-subtle; }
   .calendar-year { @apply layout-stack tone-neutral-plain; }
   .year-controls {
-    @apply layout-actions tone-neutral-plain;
-    &[hidden] { display: none; }
+    @apply layout-actions type-date tone-neutral-plain;
   }
-  .year-field { @apply shape-year focus-ring tone-surface-raised; }
+  .year-field { @apply shape-year type-centered focus-ring tone-surface-raised; }
   .year-action {
     @apply pattern-toggle tone-neutral-outline;
-    &:hover { @apply tone-accent-soft; }
-    &:disabled { opacity: .4; cursor: default; }
+    &[disabled] { @apply tone-neutral-subtle; }
   }
-  .cycle-title { @apply type-section-title tone-neutral-plain; text-align: center; }
+  .cycle-title { @apply type-section-title type-centered tone-neutral-plain; }
   .cycle-period { @apply type-date tone-neutral-subtle; }
   .calendar-cards { @apply layout-calendar tone-neutral-plain; }
-  .month-card { @apply shape-month tone-surface-raised; }
+  .month-card { @apply shape-month layout-unbroken type-centered tone-surface-raised; }
   .month-index { @apply type-date tone-neutral-subtle; }
   .mercy-name { @apply type-attribute tone-neutral-plain; }
   .mercy-reading { @apply type-reading tone-neutral-subtle; }
   .mercy-meaning { @apply type-date tone-neutral-plain; }
-  .month-period { @apply shape-range tone-neutral-subtle; }
+  .month-period { @apply shape-range type-range tone-neutral-subtle; }
   .month-week { @apply layout-week tone-neutral-plain; }
   .week-label {
     @apply type-reading tone-neutral-subtle;
-    &:nth-child(7) { @apply tone-accent-soft; }
+    &[data-shabbat] { @apply tone-accent-soft; }
   }
   .month-day {
-    @apply shape-day tone-neutral-plain;
-    &:nth-child(7n) { @apply tone-accent-soft; }
+    @apply shape-day type-day layout-day tone-neutral-plain;
+    &[data-shabbat] { @apply tone-accent-soft; }
+    &[aria-current="date"] { @apply tone-neutral-soft; }
   }
   .civil-label { @apply type-small-date tone-neutral-subtle; }
-  .closing-card { @apply shape-month tone-accent-soft; }
+  .closing-card { @apply shape-month layout-unbroken type-centered tone-accent-soft; }
   .closing-title { @apply type-section-title tone-neutral-plain; }
   .closing-list { @apply layout-stack-tight tone-neutral-plain; }
-  .closing-day { @apply shape-list-row tone-surface-raised; }
-  [aria-current="date"] { outline: 2px solid currentColor; outline-offset: -2px; }
-}
-@media print {
-  .site-header, .year-controls, .site-footer { display: none; }
-  .page-main { padding: 0; }
-  .calendar-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .month-card, .closing-card { padding: 0.6rem; }
+  .closing-day {
+    @apply shape-list-row layout-list-row type-date tone-surface-raised;
+    &[aria-current="date"] { @apply tone-neutral-soft; }
+  }
+
 }
