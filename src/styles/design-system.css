@@ -163,7 +163,7 @@
   @apply flex flex-col;
 }
 @utility layout-header {
-  @apply grid items-center gap-x-2 gap-y-1 grid-cols-[1fr_auto] xl:grid-cols-[1fr_auto_1fr];
+  @apply grid items-center gap-x-2 gap-y-1 grid-cols-[1fr_auto] lg:grid-cols-[1fr_auto_1fr];
 }
 @utility layout-start {
   @apply justify-self-start;
@@ -175,7 +175,7 @@
   @apply before:absolute before:inset-0 before:-z-10;
 }
 @utility layout-slot {
-  @apply flex justify-center col-span-full row-start-2 xl:col-span-1 xl:row-start-1 xl:col-start-2;
+  @apply flex justify-center col-span-full row-start-2 lg:col-span-1 lg:row-start-1 lg:col-start-2;
 }
 @utility layout-row {
   @apply flex items-center gap-1;
