@@ -27,8 +27,8 @@ pnpm verify
 ## Стек
 
 - React 19 и TypeScript.
-- [React Carburetor](https://www.npmjs.com/package/@react-carburetor/core): классовые компоненты без хуков,
-  сторы в `CarburetorScope` на каждый рендер; включены все 57 правил `carburetor-lint`.
+- [React Carburetor](https://www.npmjs.com/package/@react-carburetor/core): классы для подписок, `memo` для чистых компонентов,
+  сторы в `CarburetorScope` на каждый рендер; проверка через `carburetor-lint`.
 - Rsbuild (Rspack) собирает браузерный и Node-бандлы; `scripts/prerender.mjs` отрисовывает страницы.
 - Tailwind CSS 4 с функциональными классами: один класс на элемент, цвета через Palette → Role → Tone.
 - Строки интерфейса: типизированные словари в `src/i18n/dictionary`.

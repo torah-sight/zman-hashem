@@ -1,5 +1,5 @@
 import {ScopedAntiHookComponent, bind} from '@react-carburetor/core';
-import {createRef, type MouseEvent, type ReactNode} from 'react';
+import {createRef, memo, type MouseEvent, type ReactNode} from 'react';
 import {DICTIONARIES} from '@/i18n/dictionary/DICTIONARIES';
 import {localeToken} from '@/stores/locale/localeToken';
 
@@ -71,16 +71,13 @@ interface IHeadingProps {
 }
 
 /** Keep the close control available while reading. */
-class DialogHeading extends ScopedAntiHookComponent<IHeadingProps> {
-    /** Native form submission closes the enclosing dialog. */
-    public override render() {
-        const {heading, title, close} = this.props;
+const DialogHeading = memo(function DialogHeading(props: IHeadingProps) {
+    const {heading, title, close} = props;
 
-        return (
-            <form method="dialog" className="info-heading">
-                <h2 className="guide-heading" id={heading}>{title}</h2>
-                <button className="dialog-close" aria-label={close} title={close}>×</button>
-            </form>
-        );
-    }
-}
+    return (
+        <form method="dialog" className="info-heading">
+            <h2 className="guide-heading" id={heading}>{title}</h2>
+            <button className="dialog-close" aria-label={close} title={close}>×</button>
+        </form>
+    );
+});

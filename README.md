@@ -27,8 +27,8 @@ Code: MIT or Apache-2.0, at your option. Calendar materials: CC BY 4.0. [Licensi
 ## Stack
 
 - React 19 and TypeScript.
-- [React Carburetor](https://www.npmjs.com/package/@react-carburetor/core): hook-free class components,
-  stores in a per-render `CarburetorScope`; all 57 rules of `carburetor-lint` are on.
+- [React Carburetor](https://www.npmjs.com/package/@react-carburetor/core): scoped classes for subscriptions, `memo` for pure views,
+  stores in a per-render `CarburetorScope`; checked by `carburetor-lint`.
 - Rsbuild (Rspack) builds a browser bundle and a Node bundle; `scripts/prerender.mjs` renders the pages.
 - Tailwind CSS 4 with functional classes: one class per element, colours via Palette → Role → Tone.
 - Interface strings: typed dictionaries in `src/i18n/dictionary`.

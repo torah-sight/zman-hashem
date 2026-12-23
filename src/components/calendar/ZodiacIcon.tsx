@@ -1,4 +1,4 @@
-import {AntiHookComponent} from '@react-carburetor/core';
+import {memo} from 'react';
 
 /** Original monoline paths in zodiac order on a 32-unit square. */
 const paths = [
@@ -36,14 +36,11 @@ interface IZodiacIconProps {
 }
 
 /** Decorative icon next to the localized sign name. */
-export class ZodiacIcon extends AntiHookComponent<IZodiacIconProps> {
-    /** Use the same vector path for the page, print and PNG. */
-    public override render() {
-        return (
-            <svg className="zodiac-icon" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor"
-                strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" data-sign={this.props.sign}>
-                <path d={paths[this.props.sign]} />
-            </svg>
-        );
-    }
-}
+export const ZodiacIcon = memo(function ZodiacIcon(props: IZodiacIconProps) {
+    return (
+        <svg className="zodiac-icon" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor"
+            strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" data-sign={props.sign}>
+            <path d={paths[props.sign]} />
+        </svg>
+    );
+});

@@ -15,8 +15,8 @@ importers:
         specifier: ^5.3.0
         version: 5.3.1
       '@react-carburetor/core':
-        specifier: ~0.4.0
-        version: 0.4.0(@types/react@19.3.3)(react@19.3.1)
+        specifier: ~0.5.0
+        version: 0.5.0(@types/react@19.3.3)(react@19.3.1)
       '@torah-sight/zman-hashem':
         specifier: workspace:*
         version: link:libraries/typescript
@@ -31,8 +31,8 @@ importers:
         specifier: ^0.1.1
         version: 0.1.1
       '@react-carburetor/lint':
-        specifier: ~0.4.0
-        version: 0.4.0
+        specifier: ~0.5.0
+        version: 0.5.0
       '@rsbuild/core':
         specifier: ^2.3.7
         version: 2.3.7
@@ -126,8 +126,8 @@ packages:
       '@emnapi/core': ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3
       '@emnapi/runtime': ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3
 
-  '@react-carburetor/core@0.4.0':
-    resolution: {integrity: sha512-VEH9hyvFK44koKUjuxloluU9GrZxhlE+ACFZeQ2PvuFp6Sm3BRykLwdbrNnwJjLixttXFX6ZuRYTKwtTxXsBug==}
+  '@react-carburetor/core@0.5.0':
+    resolution: {integrity: sha512-tyl+oCsHGo+I9xiK2ir8Qlr9KVPNzv8z/e5aVjX0ogpk+Gchi2rhMY12lGoj7VRdGHWJa4MvSHi2WFXEx0/+PA==}
     engines: {node: '>=24.0.0'}
     peerDependencies:
       '@types/react': ^18.0.0 || ^19.0.0
@@ -138,52 +138,52 @@ packages:
       react:
         optional: true
 
-  '@react-carburetor/lint-darwin-arm64@0.4.0':
-    resolution: {integrity: sha512-wUFqhvLR16hfnmWUWZ0BN9hMID4HWBBuO9+AicLVdP5Bp4Rzr2ZtEg7uB4+IIxn6XqcJ+4AmVkAGvBX0Mt+dgQ==}
+  '@react-carburetor/lint-darwin-arm64@0.5.0':
+    resolution: {integrity: sha512-+b3NzuA8QCMer1VKeH6lBu5RKoNOBlt4o/gG7s2YVICQLpOEIBjTnnEMlSYr4NTFyQz0HeCF6tndoOsNoBCd4Q==}
     cpu: [arm64]
     os: [darwin]
 
-  '@react-carburetor/lint-darwin-x64@0.4.0':
-    resolution: {integrity: sha512-odvKMeqKyr5fdLYZ3EfCtC9OPA6AG47U+rOi4+PaXIgOK8MvdnyDX9yuUpoG8iPnCfgAVrRkM23MtxiMGSzX4g==}
+  '@react-carburetor/lint-darwin-x64@0.5.0':
+    resolution: {integrity: sha512-gyCPv/F1lF+cMEQo7dQp3VxvjoPrhfhTSiGGwGXBPu/FxM9UeGV8TtFlWE7ZyR4uyjPaoZc11MS8EVe4qqcrzg==}
     cpu: [x64]
     os: [darwin]
 
-  '@react-carburetor/lint-linux-arm64-gnu@0.4.0':
-    resolution: {integrity: sha512-udLt9nKrPkSWJPjxf7ZNvSoLNtMZ1S5FUXqpoEe/orYzUggcA313ggIn2k24H8y0Pxn8oB5ze1lIVGkB7eFttg==}
+  '@react-carburetor/lint-linux-arm64-gnu@0.5.0':
+    resolution: {integrity: sha512-foU/uT+m2G8jrG4/aoAJ1zQjfrcQFOxBQ+r/AvzfwcLPk2k4+ZbJdv8aoAVyvHf0Muixmm2OjdAA5MltKxNysQ==}
     cpu: [arm64]
     os: [linux]
     libc: [glibc]
 
-  '@react-carburetor/lint-linux-arm64-musl@0.4.0':
-    resolution: {integrity: sha512-lA4N8Hp2B5JHIY6F8kQNdkkEbAhonl4wzZS/+X5MiJWCKVlIyO/FHYXzk7qDojcUF+j2AVxvsXznZVbyqrmWGg==}
+  '@react-carburetor/lint-linux-arm64-musl@0.5.0':
+    resolution: {integrity: sha512-0vRYHPHtj+8O5urz2hkvmTn+bBN+EvU07KlDNliK0YNs3PkouUYjy7cPO6R2gOq/4mCsP7owYQtgi2Ppuusfog==}
     cpu: [arm64]
     os: [linux]
     libc: [musl]
 
-  '@react-carburetor/lint-linux-x64-gnu@0.4.0':
-    resolution: {integrity: sha512-ZwKOljUeObVb1F+GglVHEE2/LlMuBGxzkNHTjNdWK7JrSShSMF5eMNOAWRBh69yO6tmZqKZPQhjaFCXOjC81iA==}
+  '@react-carburetor/lint-linux-x64-gnu@0.5.0':
+    resolution: {integrity: sha512-0phXH09rnjwsFmT5oThUJIJ5YGSer0Dyb/Xw3H+PRBaULfu7hUYDrtUEcB/dSncQqtomOrDidHSN91XKDMNkIQ==}
     cpu: [x64]
     os: [linux]
     libc: [glibc]
 
-  '@react-carburetor/lint-linux-x64-musl@0.4.0':
-    resolution: {integrity: sha512-C5NJOpCHEuPb8rIAd9DgO9qejpxITgowX9Bk9/lL6kcfV/GXxbN2WweuCX4oPSYY5KMraXl6Pb/wg3lT6cneVA==}
+  '@react-carburetor/lint-linux-x64-musl@0.5.0':
+    resolution: {integrity: sha512-hnzN0IQFPMWbviD9pD65TO8sjTJJ//bE0puwwu8PB8Hb7EQnQmflHCKe85bGZ6BUrA+HR7JehyQO0hv7yaYFug==}
     cpu: [x64]
     os: [linux]
     libc: [musl]
 
-  '@react-carburetor/lint-w32-arm64@0.4.0':
-    resolution: {integrity: sha512-e9tlzdQBpzX6qj9t8s7ZfMm6LXEfJio5Uj1Wbd8MMYHWmzhG6kNr4xH9k7wAFrl7QiC0HzEGXLlRL6YWeVSDjw==}
+  '@react-carburetor/lint-w32-arm64@0.5.0':
+    resolution: {integrity: sha512-nQDGJsu6N6s5fbeA1+M68N9UK7aQBQATpMAoufUnRjvB0a5VjCilFAQ4ONoj2nEy/N9oOX9T6Hi8LL//l4oNWA==}
     cpu: [arm64]
     os: [win32]
 
-  '@react-carburetor/lint-w32-x64@0.4.0':
-    resolution: {integrity: sha512-QEWH/SOyyasQttRccwvidV3VJ4d9wDNZz84QP+MsIvu0FV4qnV/QZpSHjqSHEUzvjtg32cJUOsRJiGNyTCjIvQ==}
+  '@react-carburetor/lint-w32-x64@0.5.0':
+    resolution: {integrity: sha512-q/Av591saQxQUZPH1+WGV4BJymdp0oTtCJIhk6Wgf7muvs31k2JLQj3sP/z4aVRNyUWV2dEtrTydx1Q6onFjXQ==}
     cpu: [x64]
     os: [win32]
 
-  '@react-carburetor/lint@0.4.0':
-    resolution: {integrity: sha512-ROwQS+Rs4h7U+Ye6EbxtAjOJFN+iC2fHr0/Q5/o2cKRfyTJ5wtlo/C1E8UkD3nUp4rA5fFcdWYTppX9ZMMyK+Q==}
+  '@react-carburetor/lint@0.5.0':
+    resolution: {integrity: sha512-NiUqiLzvofOG3ozVuUW0TDIQNvyaiaV4vGvUb1+diGu7k2Cf98LQ/MtWZKXUaAtp7iNpFeCj9jWqrd/V7KXQrA==}
     engines: {node: '>=24.0.0'}
     hasBin: true
 
@@ -917,45 +917,45 @@ snapshots:
       '@tybys/wasm-util': 0.10.5
     optional: true
 
-  '@react-carburetor/core@0.4.0(@types/react@19.3.3)(react@19.3.1)':
+  '@react-carburetor/core@0.5.0(@types/react@19.3.3)(react@19.3.1)':
     optionalDependencies:
       '@types/react': 19.3.3
       react: 19.3.1
 
-  '@react-carburetor/lint-darwin-arm64@0.4.0':
+  '@react-carburetor/lint-darwin-arm64@0.5.0':
     optional: true
 
-  '@react-carburetor/lint-darwin-x64@0.4.0':
+  '@react-carburetor/lint-darwin-x64@0.5.0':
     optional: true
 
-  '@react-carburetor/lint-linux-arm64-gnu@0.4.0':
+  '@react-carburetor/lint-linux-arm64-gnu@0.5.0':
     optional: true
 
-  '@react-carburetor/lint-linux-arm64-musl@0.4.0':
+  '@react-carburetor/lint-linux-arm64-musl@0.5.0':
     optional: true
 
-  '@react-carburetor/lint-linux-x64-gnu@0.4.0':
+  '@react-carburetor/lint-linux-x64-gnu@0.5.0':
     optional: true
 
-  '@react-carburetor/lint-linux-x64-musl@0.4.0':
+  '@react-carburetor/lint-linux-x64-musl@0.5.0':
     optional: true
 
-  '@react-carburetor/lint-w32-arm64@0.4.0':
+  '@react-carburetor/lint-w32-arm64@0.5.0':
     optional: true
 
-  '@react-carburetor/lint-w32-x64@0.4.0':
+  '@react-carburetor/lint-w32-x64@0.5.0':
     optional: true
 
-  '@react-carburetor/lint@0.4.0':
+  '@react-carburetor/lint@0.5.0':
     optionalDependencies:
-      '@react-carburetor/lint-darwin-arm64': 0.4.0
-      '@react-carburetor/lint-darwin-x64': 0.4.0
-      '@react-carburetor/lint-linux-arm64-gnu': 0.4.0
-      '@react-carburetor/lint-linux-arm64-musl': 0.4.0
-      '@react-carburetor/lint-linux-x64-gnu': 0.4.0
-      '@react-carburetor/lint-linux-x64-musl': 0.4.0
-      '@react-carburetor/lint-w32-arm64': 0.4.0
-      '@react-carburetor/lint-w32-x64': 0.4.0
+      '@react-carburetor/lint-darwin-arm64': 0.5.0
+      '@react-carburetor/lint-darwin-x64': 0.5.0
+      '@react-carburetor/lint-linux-arm64-gnu': 0.5.0
+      '@react-carburetor/lint-linux-arm64-musl': 0.5.0
+      '@react-carburetor/lint-linux-x64-gnu': 0.5.0
+      '@react-carburetor/lint-linux-x64-musl': 0.5.0
+      '@react-carburetor/lint-w32-arm64': 0.5.0
+      '@react-carburetor/lint-w32-x64': 0.5.0
 
   '@rsbuild/core@2.3.7':
     dependencies:

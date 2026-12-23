@@ -1,6 +1,5 @@
 import {RULE} from '@torah-sight/zman-hashem';
-import {AntiHookComponent} from '@react-carburetor/core';
-import type {JSX} from 'react';
+import {memo, type JSX} from 'react';
 import {ATTRIBUTES} from '@/calendar/ATTRIBUTES';
 import {dateLabel} from '@/calendar/dateLabel';
 import type {IDictionary} from '@/i18n/dictionary/IDictionary';
@@ -63,26 +62,23 @@ function dayCells(props: IMonthProps): JSX.Element[] {
 }
 
 /** A month and its attribute of Mercy. */
-export class MonthCard extends AntiHookComponent<IMonthProps> {
-    /** Renders the month labels and day grid. */
-    public override render() {
-        const {month, start, length, labels} = this.props;
-        const [hebrew, transcription] = ATTRIBUTES[month - 1]!;
-        const end = start + length - 1;
+export const MonthCard = memo(function MonthCard(props: IMonthProps) {
+    const {month, start, length, labels} = props;
+    const [hebrew, transcription] = ATTRIBUTES[month - 1]!;
+    const end = start + length - 1;
 
-        return (
-            <article className="month-card" data-month={month} dir="auto">
-                <header className="month-heading">
-                    <div>
-                        <p className="month-index">{labels.month} {month} · {length} {labels.days}</p>
-                        <h3 className="mercy-name" lang="he" dir="rtl">{hebrew}</h3>
-                        <p className="mercy-reading" dir="ltr">{transcription}</p>
-                        <p className="mercy-meaning" dir="auto">{labels.attributes[month - 1]}</p>
-                    </div>
-                    <p className="month-period" dir="ltr">{dateLabel(start)} – {dateLabel(end)}</p>
-                </header>
-                <div className="month-week" dir="rtl">{dayCells(this.props)}</div>
-            </article>
-        );
-    }
-}
+    return (
+        <article className="month-card" data-month={month} dir="auto">
+            <header className="month-heading">
+                <div>
+                    <p className="month-index">{labels.month} {month} · {length} {labels.days}</p>
+                    <h3 className="mercy-name" lang="he" dir="rtl">{hebrew}</h3>
+                    <p className="mercy-reading" dir="ltr">{transcription}</p>
+                    <p className="mercy-meaning" dir="auto">{labels.attributes[month - 1]}</p>
+                </div>
+                <p className="month-period" dir="ltr">{dateLabel(start)} – {dateLabel(end)}</p>
+            </header>
+            <div className="month-week" dir="rtl">{dayCells(props)}</div>
+        </article>
+    );
+});

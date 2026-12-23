@@ -27,8 +27,8 @@ pnpm verify
 ## טכנולוגיות
 
 - React 19 ו-TypeScript.
-- [React Carburetor](https://www.npmjs.com/package/@react-carburetor/core): רכיבי מחלקה ללא hooks,
-  מאגרים ב-`CarburetorScope` לכל רינדור; כל 57 הכללים של `carburetor-lint` פעילים.
+- [React Carburetor](https://www.npmjs.com/package/@react-carburetor/core): מחלקות למנויים ו־`memo` לרכיבי תצוגה טהורים,
+  מאגרים ב-`CarburetorScope` לכל רינדור; בדיקה באמצעות `carburetor-lint`.
 - Rsbuild (Rspack) בונה חבילה לדפדפן וחבילת Node; `scripts/prerender.mjs` מרנדר את הדפים.
 - Tailwind CSS 4 עם מחלקות פונקציונליות: מחלקה אחת לכל רכיב, צבעים דרך Palette → Role → Tone.
 - מחרוזות ממשק: מילונים מוקלדים ב-`src/i18n/dictionary`.
