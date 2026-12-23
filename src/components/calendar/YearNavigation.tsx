@@ -1,7 +1,8 @@
 import {ScopedAntiHookComponent} from '@react-carburetor/core';
-import {calendar, RULE} from '@torah-sight/zman-hashem';
+import {RULE} from '@torah-sight/zman-hashem';
 import {ZodiacIcon} from '@/components/calendar/ZodiacIcon';
 import {DICTIONARIES} from '@/i18n/dictionary/DICTIONARIES';
+import {yearByNumber} from '@/stores/calendar/yearByNumber';
 import {yearToken} from '@/stores/calendar/yearToken';
 import {localeToken} from '@/stores/locale/localeToken';
 
@@ -12,7 +13,7 @@ export class YearNavigation extends ScopedAntiHookComponent {
         const {endYear, today} = this.useCarburetor(this.scoped(yearToken));
         const {locale} = this.useCarburetor(this.scoped(localeToken));
         const labels = DICTIONARIES[locale].calendar;
-        const cycle = calendar(endYear);
+        const cycle = this.useComputed(yearByNumber(endYear));
 
         return (
             <div className="cycle-navigation" dir="ltr">

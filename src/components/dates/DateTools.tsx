@@ -48,14 +48,6 @@ export class DateTools extends ScopedAntiHookComponent {
         this.tools.current!.querySelector('dialog')!.showModal();
     }
 
-    /** Navigate to the current year before looking for the highlighted cell. */
-    @bind
-    protected jump(): void {
-        const now = new Date();
-        this.scoped(yearToken).select(currentYear(now), now);
-        window.requestAnimationFrame(this.reveal);
-    }
-
     /**
      * Select the cycle before focusing the converted day.
      *
@@ -66,12 +58,6 @@ export class DateTools extends ScopedAntiHookComponent {
         const endYear = currentYear(new Date(absoluteDay * RULE.dayMs));
         this.scoped(yearToken).select(endYear, new Date());
         window.requestAnimationFrame(() => this.revealCell(`[data-day="${absoluteDay}"]`));
-    }
-
-    /** Center the cell below both sticky bars. */
-    @bind
-    protected reveal(): void {
-        this.revealCell('[aria-current="date"]');
     }
 
     /**
@@ -99,16 +85,18 @@ export class DateTools extends ScopedAntiHookComponent {
         const {locale} = this.useCarburetor(this.scoped(localeToken));
         const {today} = this.useCarburetor(this.scoped(yearToken));
         const {dates} = DICTIONARIES[locale];
-        const info = dayInfo(today ?? RULE.epochDay, locale);
+        const info = today === null ? null : dayInfo(today, locale);
 
         return (
-            <section className="date-tools" ref={this.tools} hidden={today === null}>
-                <button className="today-card" type="button" onClick={this.jump} title={dates.jump}>
+            <section className="date-tools" ref={this.tools}>
+                <div className="today-card" aria-busy={info === null}>
                     <span className="today-label">{dates.today}</span>
-                    <span>{info.civil}</span>
-                    <strong className="today-name"><bdi lang="he">{info.attribute?.[0]}</bdi> {info.name}</strong>
-                    <span>{info.position}</span>
-                </button>
+                    <span className="today-civil">{info?.civil ?? '—'}</span>
+                    <strong className="today-name">
+                        <bdi lang="he">{info?.attribute?.[0]}</bdi> {info?.name ?? '—'}
+                    </strong>
+                    <span className="today-position">{info?.position ?? '—'}</span>
+                </div>
                 <button className="converter-toggle" type="button" onClick={this.open}>{dates.converter}</button>
                 <DateConverter openDay={this.openDay} />
             </section>

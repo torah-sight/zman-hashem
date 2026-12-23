@@ -16,6 +16,36 @@
         document.documentElement.dataset.theme = theme;
       })();
     </script>
+    <script>
+      // Keep the static snapshot available if the client bundle fails.
+      (function () {
+        var pending = document.createElement('style');
+        pending.textContent = '.page-main > :not(.hero-section) { visibility: hidden }';
+        document.head.appendChild(pending);
+        var fallbackMs = 3000;
+        var observer;
+        function reveal() {
+          clearTimeout(fallback);
+          if (observer) observer.disconnect();
+          pending.remove();
+        }
+        var fallback = setTimeout(reveal, fallbackMs);
+        document.addEventListener('DOMContentLoaded', function () {
+          var controls = document.getElementById('choose-cycle');
+          if (!pending.isConnected || !controls) return reveal();
+          function ready() {
+            if (controls.hidden) return;
+            observer.disconnect();
+            // Resolve font usage for the current cycle before revealing it.
+            controls.getBoundingClientRect();
+            document.fonts.ready.then(reveal, reveal);
+          }
+          observer = new MutationObserver(ready);
+          observer.observe(controls, {attributeFilter: ['hidden']});
+          ready();
+        });
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

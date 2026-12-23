@@ -2,7 +2,7 @@
 import {expect, it, rs} from '@rstest/core';
 import {mountPage, resetDocument} from '../helpers/mountPage';
 
-it('converts either form and follows the current day independently of the selected year', async () => {
+it('keeps today informational and navigates only from the converter', async () => {
     resetDocument('/ru/');
     const page = await mountPage('ru');
     const root = page.container;
@@ -37,8 +37,10 @@ it('converts either form and follows the current day independently of the select
         await submit('cycle', 2026, 1, 1);
         expect(answer()).toContain('21.12.2025');
         await page.act(() => { document.dispatchEvent(new Event('visibilitychange')); });
-        await page.act(() => root.querySelector<HTMLButtonElement>('.today-card')!.click());
-        expect(scroll).toHaveBeenCalled();
+        const today = root.querySelector<HTMLElement>('.today-card')!;
+        expect(today.tabIndex).toBe(-1);
+        await page.act(() => today.click());
+        expect(scroll).not.toHaveBeenCalled();
         rs.restoreAllMocks();
         const open = dialog.querySelector<HTMLButtonElement>('button:last-child[type="button"]')!;
         const field = form('civil').elements.namedItem('year') as HTMLInputElement;

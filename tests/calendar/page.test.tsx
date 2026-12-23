@@ -1,5 +1,6 @@
 /** @rstest-environment jsdom */
 import {calendar} from '@torah-sight/zman-hashem';
+import {yearByNumber} from '@/stores/calendar/yearByNumber';
 import {yearType} from '@/calendar/yearType';
 import {expect, it, rs} from '@rstest/core';
 import {mountPage, resetDocument} from '../helpers/mountPage';
@@ -10,9 +11,15 @@ it('все языки содержат полный статический сн�
         const root = document.createElement('div');
         root.innerHTML = page.html;
         expect(root.querySelectorAll('[data-month]')).toHaveLength(13);
+        expect(root.querySelector('.date-tools:not([hidden]) .converter-toggle')).not.toBeNull();
+        expect(root.querySelector('.today-card[aria-busy="true"] .today-civil')?.textContent).toBe('—');
         expect(root.querySelectorAll('#calendar-guide .guide-chapter')).toHaveLength(9);
         expect(root.querySelectorAll('.year-matrix .year-pattern-row')).toHaveLength(13);
         expect(root.querySelectorAll('.year-matrix td')).toHaveLength(169);
+        const leap = root.querySelector('.year-matrix .leap-years');
+        expect(leap?.querySelector('[scope="rowgroup"]')?.textContent).toContain('366');
+        const types = Array.from(leap!.querySelectorAll('[scope="row"]'), cell => cell.textContent);
+        expect(types).toEqual(['11', '12', '13']);
         expect(root.querySelector('.year-matrix [aria-current] th')?.textContent).toBe('10');
         expect(root.querySelector('.neighbor-table [aria-current] td:last-child')?.textContent).toBe('365');
         expect(root.querySelectorAll('.year-dock .cycle-arrow')).toHaveLength(2);
@@ -82,6 +89,37 @@ it('переключает годы и язык без потери выбора
         expect(print).toHaveBeenCalledTimes(1);
     } finally {
         print.mockRestore();
+        await page.unmount();
+    }
+});
+
+it('shares one result per year without mixing common and leap years', () => {
+    const selected = yearByNumber(2026);
+    const cycle = selected.get();
+    expect(yearByNumber(2026)).toBe(selected);
+    expect(yearByNumber(2026).get()).toBe(cycle);
+    expect(cycle).toMatchObject({type: 10, longMonths: [2, 4, 8, 11]});
+    expect(yearByNumber(2027).get()).toMatchObject({type: 13, longMonths: [1, 4, 7, 10, 13]});
+    expect(yearByNumber(2026).get()).toBe(cycle);
+});
+
+it('keeps the selected row at either end of the supported range', async () => {
+    resetDocument('/ru/');
+    const page = await mountPage('ru');
+    const root = page.container;
+
+    try {
+        for (const year of [-3759, 6240]) {
+            root.querySelector<HTMLInputElement>('#cycle-year')!.value = String(year);
+            await page.act(() => root.querySelector<HTMLButtonElement>('.year-action')!.click());
+            const rows = root.querySelectorAll('.neighbor-table tbody tr');
+            expect(rows).toHaveLength(5);
+            const active = rows[year < 0 ? 0 : 4]!;
+            expect(active.getAttribute('aria-current')).toBe('true');
+            expect(active.querySelector('th')?.textContent).toBe(String(year));
+            expect(root.querySelector('.year-matrix [aria-current] th')?.textContent).toBe(String(yearType(calendar(year))));
+        }
+    } finally {
         await page.unmount();
     }
 });

@@ -109,6 +109,7 @@ export const en: IDictionary = {
             ],
         ],
         patterns: '13 year patterns',
+        leapYears: 'Leap years · 366 days',
         legend: 'Each row is one pattern. Columns are months 1 to 13 from left to right. Filled '
             + 'circles mark the extra days. Rows 1–10 have four; rows 11–13 have five. The '
             + 'highlighted row matches the selected year.',
@@ -145,7 +146,6 @@ export const en: IDictionary = {
         close: 'Close',
         invalid: 'Check the date and calendar range.',
         openDate: 'Open in calendar',
-        jump: 'Show in calendar',
     },
     calendar: {
         year: 'Ending year',

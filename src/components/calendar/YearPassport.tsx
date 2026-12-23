@@ -1,14 +1,13 @@
 import {ScopedAntiHookComponent} from '@react-carburetor/core';
-import {calendar, RULE, type CalendarYear} from '@torah-sight/zman-hashem';
 import type {JSX} from 'react';
 import {ATTRIBUTES} from '@/calendar/ATTRIBUTES';
 import {dateLabel} from '@/calendar/dateLabel';
-import {yearType} from '@/calendar/yearType';
 import {ZodiacIcon} from '@/components/calendar/ZodiacIcon';
 import {InfoDialog} from '@/components/controls/InfoDialog';
 import {DICTIONARIES} from '@/i18n/dictionary/DICTIONARIES';
 import type {IDictionary} from '@/i18n/dictionary/IDictionary';
 import {localeToken} from '@/stores/locale/localeToken';
+import {yearByNumber, type IYearDetails} from '@/stores/calendar/yearByNumber';
 import {yearToken} from '@/stores/calendar/yearToken';
 
 /**
@@ -17,17 +16,13 @@ import {yearToken} from '@/stores/calendar/yearToken';
  * @param cycle - calendar year selected on the main page
  * @param dictionary - labels in the current language
  */
-function facts(cycle: CalendarYear, dictionary: IDictionary): JSX.Element[] {
+function facts(cycle: IYearDetails, dictionary: IDictionary): JSX.Element[] {
     const {passport, guide, calendar: labels} = dictionary;
-    const longMonths: number[] = [];
-
-    for (const month of cycle.months) {
-        if (month.length > RULE.shortDays) longMonths.push(month.month);
-    }
+    const {longMonths} = cycle;
 
     const duration = cycle.next - cycle.start;
     const rows = [
-        [guide.pattern, yearType(cycle)],
+        [guide.pattern, cycle.type],
         [passport.duration, `${duration} ${labels.days}`],
         [passport.start, dateLabel(cycle.start)],
         [passport.end, dateLabel(cycle.next - 1)],
@@ -60,8 +55,8 @@ export class YearPassport extends ScopedAntiHookComponent {
         const {endYear} = this.useCarburetor(this.scoped(yearToken));
         const dictionary = DICTIONARIES[locale];
         const {passport, calendar: labels} = dictionary;
-        const cycle = calendar(endYear);
-        const index = yearType(cycle) - 1;
+        const cycle = this.useComputed(yearByNumber(endYear));
+        const index = cycle.type - 1;
         const [name, reading] = ATTRIBUTES[index]!;
 
         return (

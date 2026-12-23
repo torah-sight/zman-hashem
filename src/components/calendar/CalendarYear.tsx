@@ -1,14 +1,14 @@
-import {calendar, RULE} from '@torah-sight/zman-hashem';
+import {RULE} from '@torah-sight/zman-hashem';
 import {ScopedAntiHookComponent} from '@react-carburetor/core';
 import type {JSX} from 'react';
 import {ATTRIBUTES} from '@/calendar/ATTRIBUTES';
-import {yearType} from '@/calendar/yearType';
 import {dateLabel} from '@/calendar/dateLabel';
 import {MonthCard} from '@/components/calendar/MonthCard';
 import {YearControls} from '@/components/calendar/YearControls';
 import {YearNavigation} from '@/components/calendar/YearNavigation';
 import {DICTIONARIES} from '@/i18n/dictionary/DICTIONARIES';
 import type {IDictionary} from '@/i18n/dictionary/IDictionary';
+import {yearByNumber, type IYearDetails} from '@/stores/calendar/yearByNumber';
 import {yearToken} from '@/stores/calendar/yearToken';
 import {localeToken} from '@/stores/locale/localeToken';
 
@@ -19,7 +19,7 @@ import {localeToken} from '@/stores/locale/localeToken';
  * @param labels - page dictionary
  * @param today - current UTC day
  */
-function cards(cycle: ReturnType<typeof calendar>, labels: IDictionary['calendar'], today: number | null) {
+function cards(cycle: IYearDetails, labels: IDictionary['calendar'], today: number | null) {
     const result: JSX.Element[] = [];
     const closing: JSX.Element[] = [];
 
@@ -62,9 +62,9 @@ export class CalendarYear extends ScopedAntiHookComponent {
         const {endYear, today} = this.useCarburetor(this.scoped(yearToken));
         const {locale} = this.useCarburetor(this.scoped(localeToken));
         const labels = DICTIONARIES[locale].calendar;
-        const cycle = calendar(endYear);
+        const cycle = this.useComputed(yearByNumber(endYear));
         const days = cycle.next - cycle.start;
-        const type = yearType(cycle);
+        const type = cycle.type;
         const [name, reading] = ATTRIBUTES[type - 1]!;
         const caption = DICTIONARIES[locale].guide.attribute;
 

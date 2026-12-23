@@ -5,7 +5,14 @@
   @apply contents;
 }
 @utility layout-today {
-  @apply col-span-full xl:col-span-1 flex flex-wrap justify-center items-center gap-x-3 gap-y-1;
+  @apply col-span-full xl:col-span-1 grid justify-center items-center gap-x-2 sm:gap-x-8 gap-y-1;
+  @apply grid-cols-[minmax(0,6rem)_minmax(0,11rem)] sm:grid-cols-[minmax(0,12rem)_minmax(0,20rem)];
+}
+@utility layout-today-civil {
+  @apply sm:row-start-2 sm:col-start-1;
+}
+@utility layout-today-detail {
+  @apply col-span-full sm:col-span-1 sm:col-start-2;
 }
 @utility shape-converter {
   @apply rounded-full px-2 sm:px-4 py-2;
@@ -46,9 +53,11 @@
 @layer components {
   .calendar-tools { @apply layout-tools layout-screen-only tone-neutral-plain; }
   .date-tools { @apply layout-date-tools layout-screen-only tone-neutral-plain; }
-  .today-card { @apply shape-today layout-today type-today behavior-clickable focus-ring tone-surface-raised; }
-  .today-name { @apply type-today-name tone-neutral-plain; }
+  .today-card { @apply shape-today layout-today type-today tone-surface-raised; }
   .today-label { @apply type-today-name tone-accent-plain; }
+  .today-civil { @apply layout-today-civil tone-neutral-subtle; }
+  .today-name { @apply layout-today-detail type-today-name tone-neutral-plain; }
+  .today-position { @apply layout-today-detail tone-neutral-subtle; }
   .converter-toggle { @apply shape-converter type-guide-button behavior-clickable focus-ring tone-accent-soft; }
   .date-action { @apply pattern-toggle tone-accent-soft; }
   .date-directions { @apply layout-center shape-directions tone-neutral-plain; }

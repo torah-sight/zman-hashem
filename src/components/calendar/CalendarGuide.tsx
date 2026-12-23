@@ -1,10 +1,10 @@
 import {ScopedAntiHookComponent} from '@react-carburetor/core';
-import {calendar, RULE} from '@torah-sight/zman-hashem';
 import type {JSX} from 'react';
 import {dateLabel} from '@/calendar/dateLabel';
 import {YearPatterns} from '@/components/calendar/YearPatterns';
 import {InfoDialog} from '@/components/controls/InfoDialog';
 import {DICTIONARIES} from '@/i18n/dictionary/DICTIONARIES';
+import {yearByNumber, type IYearDetails} from '@/stores/calendar/yearByNumber';
 import {yearToken} from '@/stores/calendar/yearToken';
 import {localeToken} from '@/stores/locale/localeToken';
 
@@ -79,21 +79,16 @@ function historySections(chapters: readonly (readonly [string, ...string[]])[]):
 /**
  * Use the same cycle as the month cards, including the end-year convention.
  *
- * @param endYear - year on the calendar controls
+ * @param cycle - selected year
  * @param locale - active language
  */
-function example(endYear: number, locale: keyof typeof DICTIONARIES): JSX.Element {
-    const cycle = calendar(endYear);
+function example(cycle: IYearDetails, locale: keyof typeof DICTIONARIES): JSX.Element {
     const {guide, calendar: labels} = DICTIONARIES[locale];
-    const longMonths: number[] = [];
-
-    for (const month of cycle.months) {
-        if (month.length > RULE.shortDays) longMonths.push(month.month);
-    }
+    const {longMonths} = cycle;
 
     return (
         <section className="guide-example">
-            <h3 className="guide-heading">{guide.example} · {labels.signs[cycle.sign]} · {endYear}</h3>
+            <h3 className="guide-heading">{guide.example} · {labels.signs[cycle.sign]} · {cycle.endYear}</h3>
             <p><bdi dir="ltr">{dateLabel(cycle.start)} – {dateLabel(cycle.next - 1)}</bdi></p>
             <p>
                 {cycle.next - cycle.start} {labels.days} · {guide.longMonths}:{' '}
@@ -109,13 +104,14 @@ export class CalendarGuide extends ScopedAntiHookComponent {
     public override render() {
         const {locale} = this.useCarburetor(this.scoped(localeToken));
         const {endYear} = this.useCarburetor(this.scoped(yearToken));
+        const cycle = this.useComputed(yearByNumber(endYear));
         const {guide} = DICTIONARIES[locale];
 
         return (
             <InfoDialog id="calendar-guide" title={guide.title}>
                 <p className="guide-intro">{guide.introduction}</p>
                 {historySections(guide.chapters)}
-                {example(endYear, locale)}
+                {example(cycle, locale)}
                 <details className="guide-chapter">
                     <summary className="chapter-summary">{guide.patterns} · {guide.nearby}</summary>
                     <YearPatterns />

@@ -58,6 +58,8 @@ export interface IDictionary {
         readonly chapters: readonly (readonly [string, ...string[]])[];
         /** Heading for the year patterns. */
         readonly patterns: string;
+        /** Heading for 366-day patterns. */
+        readonly leapYears: string;
         /** How to read the rows, columns and circles. */
         readonly legend: string;
         /** Year pattern label. */
@@ -113,8 +115,6 @@ export interface IDictionary {
         readonly close: string;
         /** Invalid label. */
         readonly invalid: string;
-        /** Jump label. */
-        readonly jump: string;
         /** Navigate to the conversion result. */
         readonly openDate: string;
     };
