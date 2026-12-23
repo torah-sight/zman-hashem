@@ -42,6 +42,17 @@ describe('prerendered pages', () => {
         }
     });
 
+    it('ends every section with one localized prayer before the footer', () => {
+        for (const page of [...pages, ...renderPages('history'), ...renderPages('guide')]) {
+            const {story} = DICTIONARIES[page.locale];
+            expect(count(page.html, /class="story-prayer"/g)).toBe(1);
+            const closing = page.html.split('</main>')[1]!.split('<footer')[0]!;
+            expect(closing).toContain('לְעוֹלָם רַחֲמָיו עַל כֻּלָּם');
+            if (page.locale !== 'he') expect(closing).toContain(story.prayer);
+            expect(closing).toContain(story.amen);
+        }
+    });
+
     it('say the lead in their own language', () => {
         for (const page of pages) {
             expect(page.html).toContain(DICTIONARIES[page.locale].hero.lead);

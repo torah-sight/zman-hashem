@@ -1,6 +1,7 @@
 import {ScopedAntiHookComponent, bind} from '@react-carburetor/core';
 import {currentYear, RULE} from '@torah-sight/zman-hashem';
 import {HistoryPage} from '@/components/home/HistoryPage';
+import {ClosingPrayer} from '@/components/layout/ClosingPrayer';
 import {SectionNav} from '@/components/layout/SectionNav';
 import {localeToken} from '@/stores/locale/localeToken';
 import {yearToken} from '@/stores/calendar/yearToken';
@@ -65,6 +66,7 @@ export class App extends ScopedAntiHookComponent {
                     {section === 'history' && <HistoryPage />}
                     {section === 'guide' && <CalendarGuide />}
                 </main>
+                <ClosingPrayer />
                 <SiteFooter />
             </div>
         );
