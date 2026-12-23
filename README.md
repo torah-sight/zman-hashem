@@ -14,7 +14,7 @@ Ending year: −3759…6240. [Calendar](docs/RULE-7-22.md) · [Zodiac](docs/ZODI
 
 Use the ending year: `calendar(2026)` opens the Capricorn cycle starting on 21 December 2025. Static HTML contains this full cycle. With JavaScript, the browser selects the current cycle by UTC. Dates can differ from the astronomical reference by one day. This is not the Jewish calendar.
 
-[`@torah-sight/zman-hashem`](libraries/typescript/README.md) · [Carb Starter](https://github.com/PHPCraftdream/carb-starter/tree/d803b2b1c22dd82879fd7b34dd130f60c1abace6)
+[`@torah-sight/zman-hashem`](libraries/typescript/README.md)
 
 ```sh
 pnpm install --frozen-lockfile
@@ -59,7 +59,7 @@ Node.js 24+ and pnpm.
 typecheck, lint, `docs:check`, tests with coverage, build and `verify`.
 
 `.github/workflows/deploy-pages.yml` publishes every language to GitHub Pages.
-It never runs in the template repository itself; in a repository created from it, it is off until enabled:
+To publish your own copy:
 
 1. Settings → Pages → Build and deployment → Source: **GitHub Actions**.
 2. Settings → Secrets and variables → Actions → Variables: `DEPLOY_PAGES` = `true`.

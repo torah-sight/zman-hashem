@@ -14,7 +14,7 @@
 
 בוחרים את שנת הסיום: `calendar(2026)` מציג את שנת גדי שהחלה ב־21 בדצמבר 2025. קובץ ה־HTML כולל את כל המחזור. הדפדפן בוחר את המחזור הנוכחי לפי UTC כש־JavaScript פעיל. תיתכן סטייה של יום אחד מהתאריך האסטרונומי. זה אינו הלוח העברי.
 
-[`@torah-sight/zman-hashem`](libraries/typescript/README.he.md) · [Carb Starter](https://github.com/PHPCraftdream/carb-starter/tree/d803b2b1c22dd82879fd7b34dd130f60c1abace6)
+[`@torah-sight/zman-hashem`](libraries/typescript/README.he.md)
 
 ```sh
 pnpm install --frozen-lockfile
@@ -59,7 +59,7 @@ pnpm verify
 typecheck, lint, `docs:check`, בדיקות עם כיסוי, build ו-`verify`.
 
 `.github/workflows/deploy-pages.yml` מפרסם את כל השפות ל-GitHub Pages.
-במאגר התבנית עצמו הוא לעולם לא רץ; במאגר שנוצר ממנה הוא כבוי עד שמפעילים אותו:
+כדי לפרסם עותק משלכם:
 
 1. Settings → Pages → Build and deployment → Source: **GitHub Actions**.
 2. Settings → Secrets and variables → Actions → Variables: `DEPLOY_PAGES` = `true`.

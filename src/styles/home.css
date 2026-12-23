@@ -2,7 +2,7 @@
   @apply text-xl font-semibold tracking-tight sm:text-3xl text-center;
 }
 @utility layout-year-dock {
-  @apply sticky top-[var(--header-height,0px)] z-20 print:static;
+  @apply sticky top-[var(--header-height,0px)] z-20 print:static print:before:hidden;
 }
 @utility shape-year-dock {
   @apply py-2 border-b print:border-0;
@@ -201,7 +201,9 @@
   .hero-title { @apply type-display tone-neutral-plain; }
   .hero-lead { @apply type-date tone-neutral-subtle; }
   .calendar-year { @apply layout-stack tone-neutral-plain; }
-  .year-dock { @apply layout-year-dock layout-stack-tight shape-year-dock tone-surface-page; }
+  .year-dock {
+    @apply layout-year-dock layout-stack-tight shape-year-dock layout-backdrop effect-glass tone-surface-overlay;
+  }
   .calendar-tools {
     @apply layout-actions type-date tone-neutral-plain;
   }

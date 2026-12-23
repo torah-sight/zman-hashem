@@ -14,7 +14,7 @@
 
 Указывайте год окончания: `calendar(2026)` открывает Козерога с 21 декабря 2025 года. Статический HTML содержит весь этот цикл. При включённом JavaScript браузер выбирает текущий цикл по UTC. Допуск дат относительно астрономического эталона — одни сутки. Это не еврейский календарь.
 
-[`@torah-sight/zman-hashem`](libraries/typescript/README.ru.md) · [Carb Starter](https://github.com/PHPCraftdream/carb-starter/tree/d803b2b1c22dd82879fd7b34dd130f60c1abace6)
+[`@torah-sight/zman-hashem`](libraries/typescript/README.ru.md)
 
 ```sh
 pnpm install --frozen-lockfile
@@ -59,7 +59,7 @@ pnpm verify
 typecheck, lint, `docs:check`, тесты с покрытием, build и `verify`.
 
 `.github/workflows/deploy-pages.yml` публикует все языки на GitHub Pages.
-В самом шаблоне он не запускается никогда; в репозитории, созданном из шаблона, выключен, пока его не включить:
+Чтобы опубликовать свою копию сайта:
 
 1. Settings → Pages → Build and deployment → Source: **GitHub Actions**.
 2. Settings → Secrets and variables → Actions → Variables: `DEPLOY_PAGES` = `true`.

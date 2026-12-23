@@ -15,7 +15,7 @@ Ending year: −3759…6240. [Calendar](docs/RULE-7-22.md) · [Zodiac](docs/ZODI
 
 Use the ending year: `calendar(2026)` opens the Capricorn cycle starting on 21 December 2025. Static HTML contains this full cycle. With JavaScript, the browser selects the current cycle by UTC. Dates can differ from the astronomical reference by one day. This is not the Jewish calendar.
 
-[`@torah-sight/zman-hashem`](libraries/typescript/README.md) · [Carb Starter](https://github.com/PHPCraftdream/carb-starter/tree/d803b2b1c22dd82879fd7b34dd130f60c1abace6)
+[`@torah-sight/zman-hashem`](libraries/typescript/README.md)
 
 ```sh
 pnpm install --frozen-lockfile
@@ -42,7 +42,7 @@ Code: MIT or Apache-2.0, at your option. Calendar materials: CC BY 4.0. [Licensi
 
 Указывайте год окончания: `calendar(2026)` открывает Козерога с 21 декабря 2025 года. Статический HTML содержит весь этот цикл. При включённом JavaScript браузер выбирает текущий цикл по UTC. Допуск дат относительно астрономического эталона — одни сутки. Это не еврейский календарь.
 
-[`@torah-sight/zman-hashem`](libraries/typescript/README.ru.md) · [Carb Starter](https://github.com/PHPCraftdream/carb-starter/tree/d803b2b1c22dd82879fd7b34dd130f60c1abace6)
+[`@torah-sight/zman-hashem`](libraries/typescript/README.ru.md)
 
 ```sh
 pnpm install --frozen-lockfile
@@ -69,7 +69,7 @@ pnpm verify
 
 בוחרים את שנת הסיום: `calendar(2026)` מציג את שנת גדי שהחלה ב־21 בדצמבר 2025. קובץ ה־HTML כולל את כל המחזור. הדפדפן בוחר את המחזור הנוכחי לפי UTC כש־JavaScript פעיל. תיתכן סטייה של יום אחד מהתאריך האסטרונומי. זה אינו הלוח העברי.
 
-[`@torah-sight/zman-hashem`](libraries/typescript/README.he.md) · [Carb Starter](https://github.com/PHPCraftdream/carb-starter/tree/d803b2b1c22dd82879fd7b34dd130f60c1abace6)
+[`@torah-sight/zman-hashem`](libraries/typescript/README.he.md)
 
 ```sh
 pnpm install --frozen-lockfile
