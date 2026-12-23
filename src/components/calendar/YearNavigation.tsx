@@ -1,5 +1,6 @@
 import {ScopedAntiHookComponent} from '@react-carburetor/core';
 import {RULE} from '@torah-sight/zman-hashem';
+import {StickyQuality} from '@/components/calendar/StickyQuality';
 import {ZodiacIcon} from '@/components/calendar/ZodiacIcon';
 import {DICTIONARIES} from '@/i18n/dictionary/DICTIONARIES';
 import {yearByNumber} from '@/stores/calendar/yearByNumber';
@@ -32,6 +33,7 @@ export class YearNavigation extends ScopedAntiHookComponent {
                 <button type="submit" form="choose-cycle" className="cycle-arrow" value={previous}
                     aria-label={previousLabel} title={previousLabel} formNoValidate
                     hidden={today === null} disabled={first}>{first ? '→' : `${previous} →`}</button>
+                <StickyQuality number={cycle.type} />
             </div>
         );
     }

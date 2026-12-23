@@ -8,8 +8,21 @@
   @apply py-2 border-b print:border-0;
 }
 @utility layout-navigation {
-  @apply grid items-center justify-center gap-1 sm:gap-4;
+  @apply relative grid items-center justify-center gap-1 sm:gap-x-4;
   @apply grid-cols-[4rem_minmax(0,22rem)_4rem] sm:grid-cols-[5.5rem_minmax(0,22rem)_5.5rem];
+}
+@utility layout-quality {
+  @apply col-span-full flex items-center justify-center gap-x-2 flex-wrap;
+  @apply lg:col-auto lg:absolute lg:right-0 lg:inset-y-0;
+}
+@utility shape-quality {
+  @apply lg:w-[calc(50%_-_18rem)];
+}
+@utility type-quality {
+  @apply text-xs font-medium text-center leading-tight xl:text-sm;
+}
+@utility type-quality-name {
+  @apply font-hebrew text-xl leading-tight font-semibold;
 }
 @utility shape-cycle-arrow {
   @apply h-9 rounded-full;
@@ -198,6 +211,8 @@
     @apply shape-year-action type-guide-button layout-center focus-ring motion-colors behavior-clickable tone-neutral-outline;
     &[disabled] { @apply tone-neutral-subtle; }
   }
+  .sticky-quality { @apply layout-quality shape-quality type-quality layout-screen-only tone-neutral-plain; }
+  .quality-name { @apply type-quality-name tone-accent-plain; }
   .cycle-navigation { @apply layout-navigation tone-neutral-plain; }
   .cycle-arrow {
     @apply shape-cycle-arrow type-cycle-arrow layout-center layout-screen-only focus-ring behavior-clickable tone-neutral-soft;

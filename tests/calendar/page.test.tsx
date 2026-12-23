@@ -36,6 +36,7 @@ it('все языки содержат полный статический сн�
         expect(root.querySelector('.cycle-title svg[data-sign="9"] path')?.getAttribute('d')).toBeTruthy();
         expect(root.querySelector('.year-name')?.textContent).toBe('לָאֲלָפִים');
         expect(root.querySelector('.year-attribute')?.textContent).toContain('LAALAFIM');
+        expect(root.querySelector('.sticky-quality[hidden]')?.getAttribute('title')).toBe('LAALAFIM');
         expect(root.querySelector('.cycle-period')?.textContent).toContain('21.12.2025 – 20.12.2026');
         expect(root.querySelector<HTMLElement>('.month-week')?.dir).toBe('rtl');
     }
@@ -167,6 +168,36 @@ it('classifies all 10,000 years by the long months in the guide', () => {
     }
 
     expect(counts).toEqual([455, 453, 455, 451, 1821, 457, 452, 456, 2267, 306, 152, 453, 1822]);
+});
+
+it('shows the selected quality only while the original is covered', async () => {
+    resetDocument('/ru/');
+    const page = await mountPage('ru');
+    const root = page.container;
+    const badge = root.querySelector<HTMLElement>('.sticky-quality')!;
+    const original = root.querySelector<HTMLElement>('.year-attribute')!;
+    const dock = root.querySelector<HTMLElement>('.year-dock')!;
+    const position = rs.spyOn(original, 'getBoundingClientRect');
+
+    try {
+        rs.spyOn(dock, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 60, 900, 100));
+        position.mockReturnValue(new DOMRect(0, 170, 300, 100));
+        window.dispatchEvent(new Event('scroll'));
+        expect(badge.hidden).toBe(true);
+        position.mockReturnValue(new DOMRect(0, 60, 300, 100));
+        window.dispatchEvent(new Event('scroll'));
+        expect(badge.hidden).toBe(false);
+        root.querySelector<HTMLInputElement>('#cycle-year')!.value = '2026';
+        await page.act(() => root.querySelector<HTMLButtonElement>('#choose-cycle button')!.click());
+        expect(badge.textContent).toContain('10 · Для тысяч поколений');
+        expect(badge.hidden).toBe(false);
+        position.mockReturnValue(new DOMRect(0, 170, 300, 100));
+        window.dispatchEvent(new Event('scroll'));
+        expect(badge.hidden).toBe(true);
+    } finally {
+        rs.restoreAllMocks();
+        await page.unmount();
+    }
 });
 
 it('opens the passport and guide independently with the selected year', async () => {
