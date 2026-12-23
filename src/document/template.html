@@ -20,7 +20,7 @@
       // Keep the static snapshot available if the client bundle fails.
       (function () {
         var pending = document.createElement('style');
-        pending.textContent = '.page-main > :not(.hero-section) { visibility: hidden }';
+        pending.textContent = '.calendar-year { visibility: hidden }';
         document.head.appendChild(pending);
         var fallbackMs = 3000;
         var observer;

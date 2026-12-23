@@ -2,44 +2,15 @@ import {ScopedAntiHookComponent, bind} from '@react-carburetor/core';
 import {currentYear, RULE} from '@torah-sight/zman-hashem';
 import {createRef} from 'react';
 import {DateConverter} from '@/components/dates/DateConverter';
-import {dayInfo} from '@/components/dates/dayInfo';
 import {DICTIONARIES} from '@/i18n/dictionary/DICTIONARIES';
 import {converterToken} from '@/stores/calendar/converterToken';
 import {yearToken} from '@/stores/calendar/yearToken';
 import {localeToken} from '@/stores/locale/localeToken';
 
-/** Today's card and date converter, excluded from print and PNG. */
+/** Date converter, excluded from print and PNG. */
 export class DateTools extends ScopedAntiHookComponent {
     /** Scope DOM operations to the current application. */
     private readonly tools = createRef<HTMLElement>();
-
-    /** Keep the card current when the page stays open overnight. */
-    protected override useEffects(): void {
-        this.useEffect('utcMidnight', this.followDate, []);
-    }
-
-    /** Recalculate the delay after each midnight or tab restore. */
-    @bind
-    protected followDate(): () => void {
-        const store = this.scoped(yearToken);
-        let timer: number;
-        const schedule = (): void => {
-            window.clearTimeout(timer);
-            const delay = RULE.dayMs - Date.now() % RULE.dayMs;
-            timer = window.setTimeout(refresh, delay);
-        };
-        const refresh = (): void => {
-            store.refresh();
-            schedule();
-        };
-
-        schedule();
-        document.addEventListener('visibilitychange', refresh);
-        return () => {
-            document.removeEventListener('visibilitychange', refresh);
-            window.clearTimeout(timer);
-        };
-    }
 
     /** Open the converter at today's date. */
     @bind
@@ -83,20 +54,10 @@ export class DateTools extends ScopedAntiHookComponent {
     /** Keep the static snapshot and the initial browser render identical. */
     public override render() {
         const {locale} = this.useCarburetor(this.scoped(localeToken));
-        const {today} = this.useCarburetor(this.scoped(yearToken));
         const {dates} = DICTIONARIES[locale];
-        const info = today === null ? null : dayInfo(today, locale);
 
         return (
             <section className="date-tools" ref={this.tools}>
-                <div className="today-card" aria-busy={info === null}>
-                    <span className="today-label">{dates.today}</span>
-                    <span className="today-civil">{info?.civil ?? '—'}</span>
-                    <strong className="today-name">
-                        <bdi lang="he">{info?.attribute?.[0]}</bdi> {info?.name ?? '—'}
-                    </strong>
-                    <span className="today-position">{info?.position ?? '—'}</span>
-                </div>
                 <button className="converter-toggle" type="button" onClick={this.open}>{dates.converter}</button>
                 <DateConverter openDay={this.openDay} />
             </section>

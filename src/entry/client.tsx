@@ -7,6 +7,7 @@ import {renderPageTree} from '@/app/renderPageTree';
 import {DICTIONARIES} from '@/i18n/dictionary/DICTIONARIES';
 import {LOCALE_INFO} from '@/i18n/locale/LOCALE_INFO';
 import {localeFromPath} from '@/i18n/locale/localeFromPath';
+import {sectionFromPath} from '@/routing/sectionFromPath';
 import {openFolderLinksAsIndex} from '@/routing/openFolderLinksAsIndex';
 
 /** Hydrates a prerendered page, or renders from scratch in the dev server. */
@@ -22,7 +23,7 @@ function mount(): void {
     if (container === null) {
         throw new Error('#root is missing from the page');
     }
-    const tree = renderPageTree(createPageScope(locale));
+    const tree = renderPageTree(createPageScope(locale, sectionFromPath(window.location.pathname)));
     if (container.hasChildNodes()) {
         hydrateRoot(container, tree);
     } else {

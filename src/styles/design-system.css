@@ -106,7 +106,7 @@
   @apply min-h-screen;
 }
 @utility shape-bar {
-  @apply px-5 py-3 sm:px-8 border-b;
+  @apply px-2 py-2 sm:px-8 sm:py-3 border-b;
 }
 @utility shape-main {
   @apply mx-auto w-full max-w-7xl px-2 py-3 sm:px-6 sm:py-5 print:p-0;
@@ -163,7 +163,7 @@
   @apply flex flex-col;
 }
 @utility layout-header {
-  @apply flex items-center justify-between gap-3 lg:grid lg:grid-cols-[1fr_auto_1fr];
+  @apply grid items-center gap-x-2 gap-y-1 grid-cols-[1fr_auto] xl:grid-cols-[1fr_auto_1fr];
 }
 @utility layout-start {
   @apply justify-self-start;
@@ -175,7 +175,7 @@
   @apply before:absolute before:inset-0 before:-z-10;
 }
 @utility layout-slot {
-  @apply flex justify-center;
+  @apply flex justify-center col-span-full row-start-2 xl:col-span-1 xl:row-start-1 xl:col-start-2;
 }
 @utility layout-row {
   @apply flex items-center gap-1;

@@ -171,14 +171,17 @@ async function serverEntry() {
 async function prerender() {
     const {renderPages} = await import(await serverEntry());
     const template = await readFile(path.join(SITE_DIR, 'index.html'), 'utf8');
-    const pages = renderPages();
-    for (const page of pages) {
-        const dir = path.join(SITE_DIR, page.locale);
-        await mkdir(dir, {recursive: true});
-        await writeFile(path.join(dir, 'index.html'), fillTemplate(template, page, pages));
-        console.log(`prerendered ${page.path}`);
+    for (const section of ['calendar', 'history', 'guide']) {
+        const pages = renderPages(section);
+        const file = section === 'calendar' ? 'index.html' : `${section}.html`;
+        for (const page of pages) {
+            const dir = path.join(SITE_DIR, page.locale);
+            await mkdir(dir, {recursive: true});
+            await writeFile(path.join(dir, file), fillTemplate(template, page, pages));
+            console.log(`prerendered ${page.path}`);
+        }
     }
-    await writeFile(path.join(SITE_DIR, 'index.html'), redirectPage(pages));
+    await writeFile(path.join(SITE_DIR, 'index.html'), redirectPage(renderPages()));
     console.log('wrote / redirect');
 }
 

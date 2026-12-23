@@ -61,7 +61,7 @@ describe('localeFromPath', () => {
 
 describe('addresses', () => {
     it('point every page at the folder of a language, one level up', () => {
-        expect(LOCALES.map(localePath)).toEqual(['../en/', '../ru/', '../he/']);
+        expect(LOCALES.map(locale => localePath(locale))).toEqual(['../en/', '../ru/', '../he/']);
     });
 
     it('reach files at the site root through the same level', () => {

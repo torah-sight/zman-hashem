@@ -8,6 +8,6 @@ import type {TLocale} from '@/i18n/locale/TLocale';
  */
 export function addressLocale(): TLocale {
     const {protocol, hash, pathname} = window.location;
-    const fragment = hash.slice(1);
+    const fragment = hash.slice(1).split('/')[0] ?? '';
     return protocol === 'file:' && isLocale(fragment) ? fragment : localeFromPath(pathname);
 }

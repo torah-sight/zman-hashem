@@ -38,7 +38,7 @@ describe('prerendered pages', () => {
                 expect(page.html.toLowerCase()).toContain(`hreflang="${locale}"`);
                 expect(page.html).toContain(`href="../${locale}/"`);
             }
-            expect(count(page.html, /aria-current="page"/g)).toBe(1);
+            expect(count(page.html, /aria-current="page"/g)).toBe(2);
         }
     });
 

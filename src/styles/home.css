@@ -8,7 +8,14 @@
   @apply py-2 border-b print:border-0;
 }
 @utility layout-navigation {
-  @apply grid items-center justify-center grid-cols-[2.25rem_minmax(0,22rem)_2.25rem] gap-1 sm:gap-4;
+  @apply grid items-center justify-center gap-1 sm:gap-4;
+  @apply grid-cols-[4rem_minmax(0,22rem)_4rem] sm:grid-cols-[5.5rem_minmax(0,22rem)_5.5rem];
+}
+@utility shape-cycle-arrow {
+  @apply h-9 rounded-full;
+}
+@utility type-cycle-arrow {
+  @apply text-xs sm:text-base font-medium tabular-nums whitespace-nowrap;
 }
 @utility layout-cycle-title {
   @apply col-start-2;
@@ -40,6 +47,9 @@
 @utility layout-week {
   @apply grid grid-cols-7 gap-y-1;
 }
+@utility shape-year-action {
+  @apply h-9 px-2 sm:px-4 rounded-full border;
+}
 @utility layout-actions {
   @apply flex items-center justify-center gap-2 flex-wrap print:hidden!;
 }
@@ -63,6 +73,9 @@
 }
 @utility shape-day {
   @apply rounded-lg py-1;
+}
+@utility layout-summary-line {
+  @apply flex flex-wrap justify-center items-baseline gap-x-3 gap-y-1;
 }
 @utility type-date {
   @apply text-sm tabular-nums text-center;
@@ -90,7 +103,7 @@
   @apply flex justify-between gap-2;
 }
 @utility shape-year {
-  @apply rounded-full border px-3 h-9 w-28;
+  @apply rounded-full border px-2 h-9 w-20 sm:w-28 sm:px-3;
 }
 @utility shape-guide-toggle {
   @apply rounded-full border px-2 sm:px-3 py-2 bg-linear-to-r;
@@ -164,8 +177,8 @@
   .info-trigger {
     @apply shape-guide-toggle type-guide-button behavior-clickable focus-ring motion-guide effect-guide-glow tone-accent-outline;
   }
-  .guide-chapter { @apply shape-fact tone-neutral-outline; }
-  .chapter-summary { @apply type-guide-heading behavior-clickable focus-ring tone-accent-plain; }
+  .guide-chapter { @apply shape-fact layout-stack-tight tone-neutral-outline; }
+  .chapter-summary { @apply type-guide-heading tone-accent-plain; }
   .chapter-body { @apply shape-chapter layout-stack-tight tone-neutral-outline; }
   .guide-heading { @apply type-guide-heading tone-neutral-plain; }
   .guide-example { @apply pattern-card tone-surface-raised; }
@@ -176,28 +189,30 @@
   .hero-lead { @apply type-date tone-neutral-subtle; }
   .calendar-year { @apply layout-stack tone-neutral-plain; }
   .year-dock { @apply layout-year-dock layout-stack-tight shape-year-dock tone-surface-page; }
-  .year-controls {
+  .calendar-tools {
     @apply layout-actions type-date tone-neutral-plain;
   }
+  .year-controls { @apply layout-date-tools tone-neutral-plain; }
   .year-field { @apply shape-year type-centered focus-ring tone-surface-raised; }
   .year-action {
-    @apply pattern-toggle tone-neutral-outline;
+    @apply shape-year-action type-guide-button layout-center focus-ring motion-colors behavior-clickable tone-neutral-outline;
     &[disabled] { @apply tone-neutral-subtle; }
   }
   .cycle-navigation { @apply layout-navigation tone-neutral-plain; }
   .cycle-arrow {
-    @apply shape-icon type-arrow layout-center layout-screen-only focus-ring behavior-clickable tone-neutral-soft;
+    @apply shape-cycle-arrow type-cycle-arrow layout-center layout-screen-only focus-ring behavior-clickable tone-neutral-soft;
     &[disabled] { @apply tone-neutral-subtle; }
   }
   .zodiac-icon { @apply shape-zodiac layout-zodiac type-zodiac tone-accent-plain; }
   .cycle-title { @apply layout-cycle-title type-cycle tone-neutral-plain; }
-  .year-attribute { @apply layout-stack-tight type-centered tone-neutral-plain; }
+  .year-attribute { @apply layout-summary-center layout-stack-tight type-centered tone-neutral-plain; }
   .year-name { @apply type-attribute tone-accent-plain; }
   .cycle-period { @apply type-date tone-neutral-subtle; }
   .calendar-cards { @apply layout-calendar tone-neutral-plain; }
   .final-month { @apply layout-final shape-final tone-neutral-plain; }
   .month-card { @apply pattern-calendar-card tone-surface-raised; }
-  .month-heading { @apply layout-stack-tight tone-neutral-plain; }
+  .month-heading { @apply tone-neutral-plain; }
+  .summary-line { @apply layout-summary-line tone-neutral-plain; }
   .month-index { @apply type-date tone-neutral-subtle; }
   .mercy-name { @apply type-attribute tone-neutral-plain; }
   .mercy-reading { @apply type-reading tone-neutral-subtle; }

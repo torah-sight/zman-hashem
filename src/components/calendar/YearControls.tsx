@@ -1,3 +1,5 @@
+import {YearPassport} from '@/components/calendar/YearPassport';
+import {DateTools} from '@/components/dates/DateTools';
 import {RULE, currentYear} from '@torah-sight/zman-hashem';
 import {ScopedAntiHookComponent, bind} from '@react-carburetor/core';
 import type {SyntheticEvent} from 'react';
@@ -19,11 +21,6 @@ function printYear(): void {
 
 /** Year navigation after hydration. */
 export class YearControls extends ScopedAntiHookComponent {
-    /** Syncs the static snapshot with the current UTC date. */
-    protected override useEffects(): void {
-        this.useEffect('currentCycle', this.showToday, []);
-    }
-
     /** Opens the current cycle. */
     @bind
     protected showToday(): void {
@@ -58,17 +55,21 @@ export class YearControls extends ScopedAntiHookComponent {
         const activeYear = today === null ? endYear : currentYear(new Date(today * RULE.dayMs));
 
         return (
-            <form id="choose-cycle" className="year-controls" onSubmit={this.choose} hidden={today === null}>
-                <label htmlFor="cycle-year">{labels.year}</label>
-                <input key={endYear} id="cycle-year" className="year-field" name="year" type="number"
-                    min={firstYear} max={lastYear} required defaultValue={endYear} dir="ltr" />
-                <button className="year-action" type="submit">{labels.open}</button>
-                <button className="year-action" type="button" onClick={this.showToday}>
-                    {labels.today} – {activeYear}
-                </button>
+            <div className="calendar-tools">
+                <form id="choose-cycle" className="year-controls" onSubmit={this.choose} hidden={today === null}>
+                    <label htmlFor="cycle-year">{labels.year}</label>
+                    <input key={endYear} id="cycle-year" className="year-field" name="year" type="number"
+                        min={firstYear} max={lastYear} required defaultValue={endYear} dir="ltr" />
+                    <button className="year-action" type="submit">{labels.open}</button>
+                    <button className="year-action" type="button" onClick={this.showToday}>
+                        {labels.today} – {activeYear}
+                    </button>
+                </form>
+                <DateTools />
+                <YearPassport />
                 <button className="year-action" type="button" onClick={printYear}>{labels.print}</button>
                 <button className="year-action" type="button" onClick={downloadYear}>{labels.png}</button>
-            </form>
+            </div>
         );
     }
 }

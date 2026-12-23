@@ -99,11 +99,12 @@ function paintBox(context: CanvasRenderingContext2D, element: Element, origin: D
  */
 function poster(main: HTMLElement): HTMLCanvasElement {
     const copy = main.cloneNode(true) as HTMLElement;
-    for (const control of copy.querySelectorAll('form, button, .calendar-tools')) control.remove();
+    for (const control of copy.querySelectorAll('form, button, .calendar-tools, .today-card')) control.remove();
     copy.setAttribute('aria-hidden', 'true');
     copy.inert = true;
     copy.style.cssText = posterStyle;
     copy.querySelector<HTMLElement>('.year-dock')!.style.display = 'contents';
+    copy.querySelector<HTMLElement>('.year-summary')!.style.display = 'block';
     copy.querySelector<HTMLElement>('.cycle-navigation')!.style.display = 'block';
     copy.style.backgroundColor = getComputedStyle(main.parentElement!).backgroundColor;
     const grid = copy.querySelector<HTMLElement>('.calendar-cards')!;

@@ -16,7 +16,7 @@ it('скачивает показанный год без формы и осво
     const root = page.container;
     const field = root.querySelector<HTMLInputElement>('#cycle-year')!;
     const year = field.value;
-    const button = root.querySelector<HTMLButtonElement>('.year-action:last-child')!;
+    const button = root.querySelector<HTMLButtonElement>('.calendar-tools > .year-action:last-child')!;
     const text = rs.fn();
     const save = rs.fn();
     const path = rs.fn();
@@ -41,7 +41,7 @@ it('скачивает показанный год без формы и осво
     URL.revokeObjectURL = rs.fn();
 
     try {
-        root.querySelector<HTMLDialogElement>('#calendar-guide')!.open = true;
+        expect(root.querySelector('#calendar-guide')).toBeNull();
         root.querySelector<HTMLDialogElement>('#year-passport')!.open = true;
         field.value = '1987';
         expect(button.textContent).toBe('Скачать PNG');
@@ -57,6 +57,8 @@ it('скачивает показанный год без формы и осво
         expect(painted).not.toContain('→');
         expect(painted).not.toContain('Как устроен календарь');
         expect(painted).not.toContain('Паспорт года');
+        expect(painted).not.toContain('Сегодня');
+        expect(painted).not.toContain('Конвертер дат');
         expect(painted).not.toContain('Печать');
         expect(painted).not.toContain('Скачать PNG');
         expect(document.querySelectorAll('main')).toHaveLength(1);

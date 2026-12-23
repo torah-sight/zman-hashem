@@ -55,7 +55,8 @@ function isServerEntry(name) {
  * @param page - page the server bundle renders
  */
 async function pageProblems(page) {
-    const file = path.join(SITE_DIR, page.locale, 'index.html');
+    const name = page.path.endsWith('/') ? 'index.html' : path.basename(page.path);
+    const file = path.join(SITE_DIR, page.locale, name);
     const html = await readText(file);
     if (html === null) {
         return [`${file} is missing`];
@@ -77,7 +78,7 @@ async function verify() {
         throw new Error(`no server bundle in ${SERVER_DIR}; run "pnpm build" first`);
     }
     const {renderPages} = await import(pathToFileURL(path.join(SERVER_DIR, entry)).href);
-    const pages = renderPages();
+    const pages = [...renderPages(), ...renderPages('history'), ...renderPages('guide')];
     const problems = (await Promise.all(pages.map(pageProblems))).flat();
     const redirect = await readText(path.join(SITE_DIR, 'index.html'));
     if (redirect === null || !redirect.includes('location.replace')) {

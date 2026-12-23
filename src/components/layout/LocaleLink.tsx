@@ -3,6 +3,7 @@ import type {MouseEvent} from 'react';
 import {LOCALE_INFO} from '@/i18n/locale/LOCALE_INFO';
 import {localePath} from '@/i18n/locale/localePath';
 import type {TLocale} from '@/i18n/locale/TLocale';
+import {addressSection} from '@/routing/addressSection';
 import {addressLocale} from '@/routing/addressLocale';
 import {fromSiteRoot} from '@/routing/fromSiteRoot';
 import {isPlainClick} from '@/routing/isPlainClick';
@@ -34,20 +35,20 @@ export class LocaleLink extends ScopedAntiHookComponent<ILocaleLinkProps> {
         event.preventDefault();
         const {locale} = this.props;
         if (addressLocale() !== locale) {
-            pushLocaleAddress(locale);
+            pushLocaleAddress(locale, addressSection());
             this.scoped(localeToken).setLocale(locale);
         }
     }
 
     /** Renders the link. */
     public override render() {
-        const {locale: current} = this.useCarburetor(this.scoped(localeToken));
+        const {locale: current, section} = this.useCarburetor(this.scoped(localeToken));
         const {locale} = this.props;
         const info = LOCALE_INFO[locale];
         return (
             <a
                 className="locale-link"
-                href={localePath(locale)}
+                href={localePath(locale, section)}
                 hrefLang={locale}
                 lang={locale}
                 title={info.name}

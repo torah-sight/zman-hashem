@@ -70,13 +70,15 @@ export const MonthCard = memo(function MonthCard(props: IMonthProps) {
     return (
         <article className="month-card" data-month={month} dir="auto">
             <header className="month-heading">
-                <div>
-                    <p className="month-index">{labels.month} {month} · {length} {labels.days}</p>
-                    <h3 className="mercy-name" lang="he" dir="rtl">{hebrew}</h3>
-                    <p className="mercy-reading" dir="ltr">{transcription}</p>
-                    <p className="mercy-meaning" dir="auto">{labels.attributes[month - 1]}</p>
-                </div>
-                <p className="month-period" dir="ltr">{dateLabel(start)} – {dateLabel(end)}</p>
+                <p className="summary-line">
+                    <span className="month-index">{labels.month} {month} · {length} {labels.days}</span>
+                    <span className="month-period" dir="ltr">{dateLabel(start)} – {dateLabel(end)}</span>
+                </p>
+                <h3 className="mercy-name" lang="he" dir="rtl">{hebrew}</h3>
+                <p className="summary-line">
+                    <span className="mercy-reading" dir="ltr">{transcription}</span>
+                    <span className="mercy-meaning" dir="auto">{labels.attributes[month - 1]}</span>
+                </p>
             </header>
             <div className="month-week" dir="rtl">{dayCells(props)}</div>
         </article>

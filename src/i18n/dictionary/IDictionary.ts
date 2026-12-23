@@ -11,6 +11,30 @@ export interface IDictionary {
     readonly siteName: string;
     /** Accessible name of the language switcher. */
     readonly languageNav: string;
+    /** Section navigation. */
+    readonly nav: {
+        /** Navigation landmark. */
+        readonly label: string;
+        /** Year grid. */
+        readonly calendar: string;
+        /** Origin story. */
+        readonly history: string;
+        /** Calendar rules. */
+        readonly guide: string;
+    };
+    /** Author's account. */
+    readonly story: {
+        /** Page title. */
+        readonly title: string;
+        /** Opening question. */
+        readonly lead: string;
+        /** Section headings and paragraphs. */
+        readonly chapters: readonly (readonly [string, ...string[]])[];
+        /** Prayer translation. */
+        readonly prayer: string;
+        /** Closing response. */
+        readonly amen: string;
+    };
     /** Theme toggle labels. */
     readonly theme: {
         /** Label when the light theme is on. */

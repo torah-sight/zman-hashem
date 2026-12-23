@@ -1,18 +1,15 @@
-@utility layout-tools {
-  @apply grid grid-cols-3 items-stretch justify-center gap-1 sm:gap-2 xl:grid-cols-[1fr_auto_auto_auto];
-}
 @utility layout-date-tools {
   @apply contents;
 }
+@utility layout-year-summary {
+  @apply grid items-center grid-cols-2 md:grid-cols-3 gap-2 print:block;
+  @apply xl:grid-cols-[1fr_36rem_1fr];
+}
+@utility layout-summary-center {
+  @apply col-span-full row-start-1 md:col-span-1 md:col-start-2;
+}
 @utility layout-today {
-  @apply col-span-full xl:col-span-1 grid justify-center items-center gap-x-2 sm:gap-x-8 gap-y-1;
-  @apply grid-cols-[minmax(0,6rem)_minmax(0,11rem)] sm:grid-cols-[minmax(0,12rem)_minmax(0,20rem)];
-}
-@utility layout-today-civil {
-  @apply sm:row-start-2 sm:col-start-1;
-}
-@utility layout-today-detail {
-  @apply col-span-full sm:col-span-1 sm:col-start-2;
+  @apply flex flex-col items-center justify-center gap-1;
 }
 @utility shape-converter {
   @apply rounded-full px-2 sm:px-4 py-2;
@@ -51,13 +48,13 @@
   @apply w-full;
 }
 @layer components {
-  .calendar-tools { @apply layout-tools layout-screen-only tone-neutral-plain; }
+  .year-summary { @apply layout-year-summary tone-neutral-plain; }
   .date-tools { @apply layout-date-tools layout-screen-only tone-neutral-plain; }
-  .today-card { @apply shape-today layout-today type-today tone-surface-raised; }
+  .today-card { @apply shape-today layout-today layout-screen-only type-today tone-surface-raised; }
   .today-label { @apply type-today-name tone-accent-plain; }
-  .today-civil { @apply layout-today-civil tone-neutral-subtle; }
-  .today-name { @apply layout-today-detail type-today-name tone-neutral-plain; }
-  .today-position { @apply layout-today-detail tone-neutral-subtle; }
+  .today-civil { @apply tone-neutral-subtle; }
+  .today-name { @apply type-today-name tone-neutral-plain; }
+  .today-position { @apply tone-neutral-subtle; }
   .converter-toggle { @apply shape-converter type-guide-button behavior-clickable focus-ring tone-accent-soft; }
   .date-action { @apply pattern-toggle tone-accent-soft; }
   .date-directions { @apply layout-center shape-directions tone-neutral-plain; }

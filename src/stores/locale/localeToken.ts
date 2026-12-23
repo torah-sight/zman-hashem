@@ -4,7 +4,7 @@ import {LocaleCarburetor} from '@/stores/locale/LocaleCarburetor';
 
 /** Creates a locale store on the default language; pages replace it via `createPageScope`. */
 function createLocaleStore(): LocaleCarburetor {
-    return new LocaleCarburetor({locale: DEFAULT_LOCALE});
+    return new LocaleCarburetor({locale: DEFAULT_LOCALE, section: 'calendar'});
 }
 
 /** Scope token of the locale store. */

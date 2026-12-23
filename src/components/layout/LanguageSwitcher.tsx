@@ -4,6 +4,7 @@ import {LocaleLink} from '@/components/layout/LocaleLink';
 import {DICTIONARIES} from '@/i18n/dictionary/DICTIONARIES';
 import {LOCALES} from '@/i18n/locale/LOCALES';
 import type {TLocale} from '@/i18n/locale/TLocale';
+import {addressSection} from '@/routing/addressSection';
 import {addressLocale} from '@/routing/addressLocale';
 import {applyLocale} from '@/stores/locale/applyLocale';
 import {localeToken} from '@/stores/locale/localeToken';
@@ -47,6 +48,8 @@ export class LanguageSwitcher extends ScopedAntiHookComponent {
     @bind
     protected applyAddress(): void {
         this.scoped(localeToken).setLocale(addressLocale());
+        this.scoped(localeToken).setSection(addressSection());
+        applyLocale(addressLocale());
     }
 
     /** Renders the switcher. */

@@ -2,7 +2,6 @@ import {ScopedAntiHookComponent} from '@react-carburetor/core';
 import type {JSX} from 'react';
 import {dateLabel} from '@/calendar/dateLabel';
 import {YearPatterns} from '@/components/calendar/YearPatterns';
-import {InfoDialog} from '@/components/controls/InfoDialog';
 import {DICTIONARIES} from '@/i18n/dictionary/DICTIONARIES';
 import {yearByNumber, type IYearDetails} from '@/stores/calendar/yearByNumber';
 import {yearToken} from '@/stores/calendar/yearToken';
@@ -66,10 +65,10 @@ function historySections(chapters: readonly (readonly [string, ...string[]])[]):
         }
 
         sections.push(
-            <details key={heading} className="guide-chapter">
-                <summary className="chapter-summary">{heading}</summary>
+            <section key={heading} className="guide-chapter">
+                <h2 className="chapter-summary">{heading}</h2>
                 <div className="chapter-body">{body}</div>
-            </details>,
+            </section>,
         );
     }
 
@@ -88,7 +87,7 @@ function example(cycle: IYearDetails, locale: keyof typeof DICTIONARIES): JSX.El
 
     return (
         <section className="guide-example">
-            <h3 className="guide-heading">{guide.example} · {labels.signs[cycle.sign]} · {cycle.endYear}</h3>
+            <h2 className="guide-heading">{guide.example} · {labels.signs[cycle.sign]} · {cycle.endYear}</h2>
             <p><bdi dir="ltr">{dateLabel(cycle.start)} – {dateLabel(cycle.next - 1)}</bdi></p>
             <p>
                 {cycle.next - cycle.start} {labels.days} · {guide.longMonths}:{' '}
@@ -98,9 +97,9 @@ function example(cycle: IYearDetails, locale: keyof typeof DICTIONARIES): JSX.El
     );
 }
 
-/** Calendar history, year patterns and formulas in a dedicated dialog. */
+/** Full calendar guide with all chapters visible. */
 export class CalendarGuide extends ScopedAntiHookComponent {
-    /** Render the narrative first and the optional formulas last. */
+    /** Render the narrative first and the formulas last. */
     public override render() {
         const {locale} = this.useCarburetor(this.scoped(localeToken));
         const {endYear} = this.useCarburetor(this.scoped(yearToken));
@@ -108,24 +107,25 @@ export class CalendarGuide extends ScopedAntiHookComponent {
         const {guide} = DICTIONARIES[locale];
 
         return (
-            <InfoDialog id="calendar-guide" title={guide.title}>
+            <article className="reading-page" id="calendar-guide">
+                <h1 className="hero-title">{guide.title}</h1>
                 <p className="guide-intro">{guide.introduction}</p>
                 {historySections(guide.chapters)}
                 {example(cycle, locale)}
-                <details className="guide-chapter">
-                    <summary className="chapter-summary">{guide.patterns} · {guide.nearby}</summary>
+                <section className="guide-chapter">
+                    <h2 className="chapter-summary">{guide.patterns} · {guide.nearby}</h2>
                     <YearPatterns />
-                </details>
-                <details className="guide-chapter">
-                    <summary className="chapter-summary">{guide.formulas}</summary>
+                </section>
+                <section className="guide-chapter">
+                    <h2 className="chapter-summary">{guide.formulas}</h2>
                     <p>{guide.notation}</p>
                     <h3 className="guide-heading">{guide.dates}</h3>
                     <pre className="guide-code" dir="ltr">{dates}</pre>
                     <h3 className="guide-heading">{guide.zodiac}</h3>
                     <p>{guide.sectors}</p>
                     <pre className="guide-code" dir="ltr">{zodiac}</pre>
-                </details>
-            </InfoDialog>
+                </section>
+            </article>
         );
     }
 }

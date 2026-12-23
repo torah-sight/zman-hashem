@@ -3,6 +3,7 @@ import {ScopedAntiHookComponent} from '@react-carburetor/core';
 import type {JSX} from 'react';
 import {ATTRIBUTES} from '@/calendar/ATTRIBUTES';
 import {dateLabel} from '@/calendar/dateLabel';
+import {TodaySummary} from '@/components/dates/TodaySummary';
 import {MonthCard} from '@/components/calendar/MonthCard';
 import {YearControls} from '@/components/calendar/YearControls';
 import {YearNavigation} from '@/components/calendar/YearNavigation';
@@ -74,14 +75,17 @@ export class CalendarYear extends ScopedAntiHookComponent {
                     <YearControls />
                     <YearNavigation />
                 </div>
-                <div className="year-attribute" aria-live="polite">
+                <TodaySummary>
                     <p className="year-name" lang="he" dir="rtl">{name}</p>
                     <p className="mercy-reading" dir="ltr">{reading}</p>
-                    <p>{caption} · {type} · {labels.attributes[type - 1]}</p>
-                </div>
-                <p className="cycle-period">
-                    <bdi dir="ltr">{dateLabel(cycle.start)} – {dateLabel(cycle.next - 1)}</bdi> · {days} {labels.days}
-                </p>
+                    <p className="summary-line">
+                        <span>{caption} · {type} · {labels.attributes[type - 1]}</span>
+                        <span className="cycle-period">
+                            <bdi dir="ltr">{dateLabel(cycle.start)} – {dateLabel(cycle.next - 1)}</bdi>
+                            {' · '}{days} {labels.days}
+                        </span>
+                    </p>
+                </TodaySummary>
                 <div className="calendar-cards" dir="rtl">{cards(cycle, labels, today)}</div>
             </section>
         );

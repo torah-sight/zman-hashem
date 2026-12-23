@@ -1,0 +1,22 @@
+@utility shape-reading {
+  @apply w-full max-w-3xl mx-auto px-2 py-4 sm:px-4;
+}
+@utility type-article-text {
+  @apply text-base sm:text-lg leading-relaxed;
+}
+@utility shape-section-link {
+  @apply px-1 py-2 sm:px-3;
+}
+@utility type-section-link {
+  @apply text-xs sm:text-sm font-semibold no-underline;
+}
+@utility type-section-current {
+  @apply text-xs sm:text-sm font-semibold underline underline-offset-4 decoration-2;
+}
+@layer components {
+  .section-nav { @apply layout-row tone-neutral-plain; }
+  .section-link { @apply shape-section-link type-section-link focus-ring tone-neutral-plain; }
+  .section-current { @apply shape-section-link type-section-current focus-ring tone-accent-plain; }
+  .reading-page { @apply shape-reading layout-stack type-article-text tone-neutral-plain; }
+  .story-prayer { @apply pattern-card type-centered tone-surface-raised; }
+}

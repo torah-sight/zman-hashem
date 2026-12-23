@@ -1,3 +1,4 @@
+import type {TSection} from '@/routing/TSection';
 import {renderToString} from 'react-dom/server';
 import {createPageScope} from '@/app/createPageScope';
 import {renderPageTree} from '@/app/renderPageTree';
@@ -27,19 +28,27 @@ export interface IRenderedPage {
  * Renders one language version with its own scope.
  *
  * @param locale - language of the page
+ * @param section - document to render
  */
-function renderPage(locale: TLocale): IRenderedPage {
-    const scope = createPageScope(locale);
+function renderPage(locale: TLocale, section: TSection): IRenderedPage {
+    const scope = createPageScope(locale, section);
     try {
-        const {title, description} = DICTIONARIES[locale].meta;
+        const labels = DICTIONARIES[locale];
+        const title = section === 'calendar' ? labels.meta.title : `${labels.nav[section]} · ${labels.siteName}`;
+        const description = section === 'history' ? labels.story.lead : labels.meta.description;
         const html = renderToString(renderPageTree(scope));
-        return {locale, path: localePath(locale), dir: LOCALE_INFO[locale].dir, title, description, html};
+        const path = localePath(locale, section);
+        return {locale, path, dir: LOCALE_INFO[locale].dir, title, description, html};
     } finally {
         scope.dispose();
     }
 }
 
-/** Renders every language version of the page. */
-export function renderPages(): IRenderedPage[] {
-    return LOCALES.map(renderPage);
+/**
+ * Render the same document in all languages.
+ *
+ * @param section - document to render
+ */
+export function renderPages(section: TSection = 'calendar'): IRenderedPage[] {
+    return LOCALES.map(locale => renderPage(locale, section));
 }
